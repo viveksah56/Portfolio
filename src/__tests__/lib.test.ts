@@ -1,28 +1,34 @@
 import { describe, expect, it } from 'vitest';
-import { caseStudies, getCaseStudy, slugify } from '@/lib/case-studies';
-import { selectedProjectsData } from '@/lib/constants';
+import { featuredProjects } from '@/content/projects';
+import { siteConfig } from '@/content/site';
+import { caseStudies, getCaseStudy } from '@/lib/case-studies';
+import { seoData } from '@/lib/seo';
 import { isTheme, THEME_COLORS, themes } from '@/lib/themes';
 
-describe('slugify', () => {
-    it('converts project names to URL-safe slugs', () => {
-        expect(slugify('ExamNepal')).toBe('examnepal');
-        expect(slugify('BabyCare Marketplace')).toBe('babycare-marketplace');
-        expect(slugify('Dwork-it')).toBe('dwork-it');
-        expect(slugify('  ApplyMyFile  ')).toBe('applymyfile');
-    });
-
-    it('strips leading and trailing hyphens', () => {
-        expect(slugify('--Medishop--')).toBe('medishop');
-    });
-});
-
 describe('caseStudies', () => {
-    it('contains every selected project from constants plus ApplyMyFile', () => {
-        const names = caseStudies.map((study) => study.name);
-        for (const project of selectedProjectsData.projects) {
-            expect(names).toContain(project.name);
-        }
-        expect(names).toContain('ApplyMyFile');
+    const publishedSlugs = [
+        'examnepal',
+        'medishop',
+        'babycare-marketplace',
+        'lookscart',
+        'dwork-it',
+        'applymyfile',
+    ];
+
+    it('preserves the published URLs', () => {
+        expect(caseStudies.map((study) => study.slug)).toEqual(expect.arrayContaining(publishedSlugs));
+    });
+
+    it('features the requested projects with the appropriate destinations', () => {
+        expect(featuredProjects.map((project) => [project.slug, project.url])).toEqual([
+            ['lookscart', 'https://www.lookscart.com/'],
+            ['babycare-marketplace', 'https://www.thebabycareapp.com/'],
+            ['examnepal', 'https://www.examsnepal.com/'],
+            ['dworklabs', 'https://www.dworklabs.com/'],
+            ['medishop', undefined],
+        ]);
+        expect(getCaseStudy('dworklabs')).toBeUndefined();
+        expect(getCaseStudy('medishop')?.name).toBe('Medishop');
     });
 
     it('produces unique, non-empty slugs', () => {
@@ -49,9 +55,18 @@ describe('caseStudies', () => {
     });
 
     it('exposes valid external URLs', () => {
-        for (const study of caseStudies) {
+        for (const study of caseStudies.filter((study) => study.url)) {
             expect(study.url).toMatch(/^https:\/\/.+\..+/);
         }
+    });
+});
+
+describe('homepage branding', () => {
+    it('uses the same name and role in the homepage and search title', () => {
+        expect(`${siteConfig.name} — ${siteConfig.role}`).toBe(
+            'Bibek Sah — Full Stack Developer (React, Next.js & TypeScript)',
+        );
+        expect(seoData.title).toBe(`${siteConfig.name} — ${siteConfig.role}`);
     });
 });
 

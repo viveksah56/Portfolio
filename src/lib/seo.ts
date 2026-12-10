@@ -1,8 +1,10 @@
+import { siteConfig } from '@/content/site';
+
 export const seoData = {
     siteUrl: (process.env.NEXT_PUBLIC_SITE_URL ?? 'https://www.bibeksah1.com.np').replace(/\/$/, ''),
-    title: 'Bibek Sah | Full Stack Developer in Kathmandu, Nepal',
+    title: `${siteConfig.name} — ${siteConfig.role}`,
     description:
-        'Full Stack Developer in Kathmandu, Nepal with 3 years of experience building fast web apps with React, Next.js, TypeScript, Java Spring Boot, and Node.js.',
+        'Full stack developer in Kathmandu, Nepal, building storefronts, dashboards, and web applications with React, Next.js, TypeScript, and Spring Boot.',
     keywords: [
         'Bibek Sah',
         'Full Stack Developer',
@@ -25,12 +27,12 @@ export const seoData = {
         'Portfolio',
     ],
     locale: 'en_US',
-    lastUpdated: '2026-10-27',
+    lastUpdated: '2026-12-05',
     socialCard: {
         url: '/social-card.png',
         width: 1200,
         height: 630,
-        alt: 'Bibek Sah, Full Stack Developer',
+        alt: `${siteConfig.name}, ${siteConfig.role}`,
     },
     knowsAbout: [
         'React',

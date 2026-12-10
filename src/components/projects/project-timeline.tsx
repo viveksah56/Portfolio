@@ -22,15 +22,6 @@ const MAX_TAGS = 6;
 const SCROLL_AFTER = 5;
 const EASE = [0.22, 1, 0.36, 1] as const;
 
-const hoverShadow =
-    'hover:shadow-[0_8px_20px_-6px_color-mix(in_oklab,var(--foreground)_35%,transparent)]';
-
-const activeShadow =
-    'shadow-[0_8px_20px_-6px_color-mix(in_oklab,var(--foreground)_45%,transparent)]';
-
-const badgeClass =
-    'h-auto rounded-full border-transparent bg-secondary px-3.5 py-1.5 text-[13px] font-semibold tracking-[-0.01em] text-muted-foreground transition-shadow duration-300 hover:shadow-[0_6px_16px_-6px_color-mix(in_oklab,var(--foreground)_35%,transparent)] sm:text-sm';
-
 const pad = (value: number) => String(value).padStart(2, '0');
 
 export default function ProjectTimeline({ projects }: ProjectTimelineProps) {
@@ -56,10 +47,10 @@ export default function ProjectTimeline({ projects }: ProjectTimelineProps) {
     const onKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
         if (event.key === 'ArrowDown' || event.key === 'ArrowRight') {
             event.preventDefault();
-            select(active + 1);
+            select(safeActive + 1);
         } else if (event.key === 'ArrowUp' || event.key === 'ArrowLeft') {
             event.preventDefault();
-            select(active - 1);
+            select(safeActive - 1);
         } else if (event.key === 'Home') {
             event.preventDefault();
             select(0);
@@ -70,12 +61,12 @@ export default function ProjectTimeline({ projects }: ProjectTimelineProps) {
     };
 
     return (
-        <div className="grid gap-8 lg:grid-cols-[14rem_minmax(0,1fr)] lg:gap-x-12 xl:gap-x-16">
+        <div className="grid gap-6 lg:grid-cols-[15rem_minmax(0,1fr)] lg:gap-x-10 xl:gap-x-12">
             <ScrollArea.Root className="relative -mx-5 min-w-0 sm:-mx-8 lg:mx-0">
                 <ScrollArea.Viewport
                     className={cn(
-                        'overflow-x-auto px-5 py-2 sm:px-8 lg:overflow-x-hidden lg:px-1 lg:pr-4',
-                        scrollable && 'lg:max-h-84',
+                        'overflow-x-auto px-5 py-1 sm:px-8 lg:overflow-x-hidden lg:px-0 lg:pr-2',
+                        scrollable && 'lg:max-h-88',
                     )}
                 >
                     <ScrollArea.Content>
@@ -83,10 +74,10 @@ export default function ProjectTimeline({ projects }: ProjectTimelineProps) {
                             role="tablist"
                             aria-label="Projects"
                             onKeyDown={onKeyDown}
-                            className="flex w-max gap-2.5 lg:w-full lg:flex-col lg:gap-3"
+                            className="flex w-max gap-2 lg:w-full lg:flex-col lg:gap-1.5"
                         >
                             {projects.map((item, index) => {
-                                const selected = index === active;
+                                const selected = index === safeActive;
                                 return (
                                     <button
                                         key={item.name}
@@ -101,24 +92,32 @@ export default function ProjectTimeline({ projects }: ProjectTimelineProps) {
                                         tabIndex={selected ? 0 : -1}
                                         onClick={() => setActive(index)}
                                         className={cn(
-                                            'relative shrink-0 rounded-full px-5 py-3 text-left text-[15px] font-medium tracking-[-0.016em] outline-none transition-[color,box-shadow,background-color] duration-300 focus-visible:ring-2 focus-visible:ring-ring sm:text-base lg:w-full',
+                                            'relative flex min-h-11 shrink-0 items-center gap-3 rounded-2xl px-4 py-2.5 text-left text-sm font-medium tracking-[-0.012em] outline-none transition-colors duration-200 focus-visible:ring-2 focus-visible:ring-ring lg:w-full',
                                             selected
-                                                ? cn('text-background', activeShadow)
-                                                : cn('bg-secondary text-muted-foreground hover:text-foreground', hoverShadow),
+                                                ? 'text-primary-foreground'
+                                                : 'border border-border/70 bg-card/50 text-muted-foreground hover:border-border hover:text-foreground lg:border-transparent lg:bg-transparent',
                                         )}
                                     >
                                         {selected ? (
                                             <motion.span
-                                                aria-hidden
+                                                aria-hidden="true"
                                                 layoutId="project-pill"
                                                 transition={
                                                     reduce
                                                         ? { duration: 0 }
                                                         : { type: 'spring', stiffness: 420, damping: 38 }
                                                 }
-                                                className="absolute inset-0 rounded-full bg-foreground"
+                                                className="absolute inset-0 rounded-2xl bg-primary shadow-sm"
                                             />
                                         ) : null}
+                                        <span
+                                            className={cn(
+                                                'relative font-mono text-[11px] tabular-nums',
+                                                selected ? 'text-primary-foreground/75' : 'text-muted-foreground/70',
+                                            )}
+                                        >
+                                            {pad(index + 1)}
+                                        </span>
                                         <span className="relative block truncate">{item.name}</span>
                                     </button>
                                 );
@@ -137,51 +136,27 @@ export default function ProjectTimeline({ projects }: ProjectTimelineProps) {
                 ) : null}
             </ScrollArea.Root>
 
-            <div role="tabpanel" id="project-panel" aria-labelledby={`project-tab-${active}`} className="min-w-0">
+            <div role="tabpanel" id="project-panel" aria-labelledby={`project-tab-${safeActive}`} className="min-w-0">
                 <AnimatePresence mode="wait" initial={false}>
-                    <motion.div
+                    <motion.article
                         key={project.name}
-                        initial={{ opacity: 0, y: reduce ? 0 : 20 }}
+                        initial={{ opacity: 0, y: reduce ? 0 : 12 }}
                         animate={{ opacity: 1, y: 0 }}
-                        exit={{ opacity: 0, y: reduce ? 0 : -12 }}
-                        transition={{ duration: reduce ? 0 : 0.45, ease: EASE }}
-                        className="grid gap-10 xl:grid-cols-[minmax(0,1fr)_minmax(0,26rem)] xl:gap-x-16"
+                        exit={{ opacity: 0, y: reduce ? 0 : -8 }}
+                        transition={{ duration: reduce ? 0 : 0.3, ease: EASE }}
+                        className="relative isolate overflow-hidden rounded-3xl border border-border bg-card/70 shadow-[0_20px_50px_-24px_color-mix(in_oklab,var(--foreground)_30%,transparent)] backdrop-blur-md"
                     >
-                        <div className="min-w-0">
-                            <Badge
-                                variant="secondary"
-                                className="h-auto rounded-full border-transparent bg-secondary px-3.5 py-1.5 text-[13px] font-semibold tracking-[-0.01em] text-foreground"
-                            >
-                                Project {pad(active + 1)}
-                            </Badge>
+                        <div
+                            aria-hidden="true"
+                            className="pointer-events-none absolute -right-16 -top-16 -z-10 size-56 rounded-full bg-brand/10 blur-3xl"
+                        />
 
-                            <h4 className="mt-6 text-balance break-words text-[clamp(2.5rem,7vw,6rem)] font-semibold leading-[1.02] tracking-[-0.045em] text-foreground sm:mt-8">
-                                {project.name}
-                            </h4>
-
-                            <p className="mt-6 max-w-[48ch] text-pretty text-[17px] font-normal leading-[1.47059] tracking-[-0.022em] text-muted-foreground sm:mt-8 sm:text-[19px] sm:leading-[1.42105] sm:tracking-[0.012em] lg:text-[21px] lg:leading-[1.38105] lg:tracking-[0.011em]">
-                                {project.description}
-                            </p>
-                        </div>
-
-                        <div>
-                            <div className="relative isolate flex aspect-square w-full flex-col justify-between overflow-hidden rounded-3xl bg-card p-6 transition-shadow duration-500 hover:shadow-[0_24px_60px_-20px_color-mix(in_oklab,var(--foreground)_35%,transparent)] sm:p-8">
-                                <div
-                                    aria-hidden
-                                    className="pointer-events-none absolute -right-1/4 -top-1/4 -z-10 size-3/4 rounded-full bg-brand/20 blur-3xl"
-                                />
-                                <p className="type-caption font-semibold tracking-[0.14em] text-muted-foreground sm:text-sm">
-                                    {pad(active + 1)} / {pad(projects.length)}
-                                </p>
-                                <ul aria-label="Technologies" className="flex flex-wrap gap-2 sm:gap-2.5">
-                                    {project.technologies.slice(0, MAX_TAGS).map((tech) => (
-                                        <li key={tech}>
-                                            <Badge variant="secondary" className={badgeClass}>
-                                                {tech}
-                                            </Badge>
-                                        </li>
-                                    ))}
-                                </ul>
+                        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border/80 bg-foreground/3 px-5 py-3.5 sm:px-7">
+                            <div className="flex items-center gap-2.5">
+                                <span aria-hidden="true" className="size-2 rounded-full bg-brand" />
+                                <span className="font-mono text-[11px] font-medium tracking-wider text-muted-foreground uppercase">
+                                    Project {pad(safeActive + 1)} / {pad(projects.length)}
+                                </span>
                             </div>
 
                             {project.url ? (
@@ -190,14 +165,45 @@ export default function ProjectTimeline({ projects }: ProjectTimelineProps) {
                                     target="_blank"
                                     rel="noopener noreferrer"
                                     aria-label={`Visit ${project.name} (opens in a new tab)`}
-                                    className="mt-6 inline-flex items-center gap-2 rounded-md text-[17px] font-semibold tracking-[-0.022em] text-muted-foreground transition-colors hover:text-brand focus-visible:text-brand"
+                                    className="group inline-flex h-9 items-center gap-1.5 rounded-full border border-border bg-background/80 px-3.5 text-xs font-medium text-foreground transition-[border-color,color,transform] duration-200 hover:-translate-y-0.5 hover:border-brand/60 hover:text-brand focus-visible:border-brand focus-visible:text-brand focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring active:translate-y-0 motion-reduce:transition-none"
                                 >
                                     Visit site
-                                    <ArrowUpRight className="size-4" aria-hidden="true" />
+                                    <ArrowUpRight
+                                        className="size-3.5 text-muted-foreground transition-[transform,color] duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-brand motion-reduce:transition-none"
+                                        aria-hidden="true"
+                                    />
                                 </a>
                             ) : null}
                         </div>
-                    </motion.div>
+
+                        <div className="px-5 py-6 sm:px-7 sm:py-7">
+                            <h4 className="text-balance break-words text-2xl font-semibold leading-tight tracking-[-0.03em] text-foreground sm:text-3xl lg:text-4xl">
+                                {project.name}
+                            </h4>
+
+                            <p className="mt-3 max-w-[62ch] text-pretty text-[15px] leading-relaxed text-muted-foreground sm:mt-4 sm:text-base">
+                                {project.description}
+                            </p>
+
+                            <div className="mt-6 border-t border-border/70 pt-5">
+                                <p className="mb-3 text-[11px] font-semibold uppercase tracking-[0.16em] text-muted-foreground">
+                                    Stack
+                                </p>
+                                <ul aria-label="Technologies" className="flex flex-wrap gap-1.5">
+                                    {project.technologies.slice(0, MAX_TAGS).map((tech) => (
+                                        <li key={tech}>
+                                            <Badge
+                                                variant="secondary"
+                                                className="h-auto rounded-full border border-border/70 bg-background/80 px-2.5 py-0.5 text-[11px] font-medium tracking-normal text-muted-foreground transition-colors hover:border-brand/50 hover:text-foreground"
+                                            >
+                                                {tech}
+                                            </Badge>
+                                        </li>
+                                    ))}
+                                </ul>
+                            </div>
+                        </div>
+                    </motion.article>
                 </AnimatePresence>
             </div>
         </div>

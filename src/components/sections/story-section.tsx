@@ -1,4 +1,4 @@
-import ScrollReveal from '@/components/scroll-reveal';
+import ScrollReveal from '@/components/animation/scroll-reveal';
 
 const lead = ['Interfaces should feel simple.', 'Systems should stay reliable.', 'I care about both.'];
 
@@ -18,9 +18,9 @@ export default function StorySection() {
         <section
             id="story"
             aria-labelledby="story-heading"
-            className="relative isolate overflow-hidden py-10 sm:py-14 lg:py-16"
+            className="cv-auto relative isolate overflow-hidden py-10 sm:py-14 lg:py-16"
         >
-            <div className="mx-auto w-full px-5 sm:px-8 lg:px-[6%]">
+            <div className="mx-auto w-full max-w-400 px-5 sm:px-8 lg:px-[6%]">
                 <ScrollReveal y={16} duration={0.7}>
                     <p className="type-caption flex items-center gap-4 font-semibold uppercase tracking-[0.2em] text-muted-foreground sm:text-sm">
                         <span className="text-brand">01</span>

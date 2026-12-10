@@ -4,11 +4,11 @@ import { Analytics } from '@vercel/analytics/next';
 import { SpeedInsights } from '@vercel/speed-insights/next';
 import { GoogleAnalytics, GoogleTagManager } from '@next/third-parties/google';
 import JsonLd from '@/components/json-ld';
-import ScrollProgress from '@/components/scroll-progress';
+import ScrollProgress from '@/components/animation/scroll-progress';
 import { SplashProvider } from '@/components/splash/splash-provider';
 import ThemeDock from '@/components/theme/theme-dock';
 import { ThemeProvider } from '@/components/theme/theme-provider';
-import { siteConfig } from '@/lib/constants';
+import { siteConfig } from '@/content/site';
 import { fontVariables } from '@/lib/fonts';
 import { seoData } from '@/lib/seo';
 import { splashInitScript } from '@/lib/splash';
@@ -32,6 +32,15 @@ export const metadata: Metadata = {
     authors: [{ name: siteConfig.name, url: siteUrl }],
     creator: siteConfig.name,
     publisher: siteConfig.name,
+    icons: {
+        icon: [
+            { url: '/brand/bibek-sah-32.png', sizes: '32x32', type: 'image/png' },
+            { url: '/brand/bibek-sah-64.png', sizes: '64x64', type: 'image/png' },
+            { url: '/brand/bibek-sah-icon.svg', sizes: 'any', type: 'image/svg+xml' },
+        ],
+        shortcut: '/favicon.ico',
+        apple: { url: '/brand/bibek-sah-180.png', sizes: '180x180', type: 'image/png' },
+    },
     category: 'technology',
     alternates: { canonical: '/', languages: { 'en-US': '/', 'x-default': '/' } },
     openGraph: {

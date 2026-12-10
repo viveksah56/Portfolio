@@ -1,14 +1,14 @@
 'use client';
 
+import Image from 'next/image';
 import Link from 'next/link';
 import { useState, useSyncExternalStore } from 'react';
 import { Menu } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Sheet, SheetContent, SheetDescription, SheetTitle } from '@/components/ui/sheet';
-import { navLinks } from '@/lib/constants';
+import { navLinks, siteConfig } from '@/content/site';
 import { cn } from '@/lib/utils';
 
-const BRAND_NAME = 'Bibek Sah';
 const SCROLL_THRESHOLD = 24;
 const MOBILE_MENU_ID = 'mobile-navigation';
 
@@ -50,10 +50,18 @@ export default function Header() {
             >
                 <Link
                     href="/"
-                    aria-label={`${BRAND_NAME} home`}
-                    className="shrink-0 rounded-lg text-[17px] font-semibold tracking-[-0.022em] text-foreground outline-offset-4 sm:text-[19px]"
+                    aria-label={`${siteConfig.name} home`}
+                    className="inline-flex shrink-0 items-center rounded-lg outline-offset-4 transition-transform duration-200 hover:scale-105 focus-visible:outline-2 focus-visible:outline-ring motion-reduce:transition-none"
                 >
-                    {BRAND_NAME}
+                    <Image
+                        src="/brand/bibek-sah-icon.svg"
+                        alt=""
+                        width={32}
+                        height={32}
+                        unoptimized
+                        className="size-8 shrink-0 rounded-lg sm:size-9"
+                    />
+                    <span className="sr-only">{siteConfig.name}</span>
                 </Link>
 
                 <nav aria-label="Primary" className="hidden items-center gap-7 lg:flex xl:gap-9">
@@ -85,7 +93,7 @@ export default function Header() {
                     >
                         <div className="border-b border-border px-6 py-5">
                             <SheetTitle className="text-[19px] font-semibold tracking-[-0.022em] text-foreground">
-                                {BRAND_NAME}
+                                {siteConfig.name}
                             </SheetTitle>
                         </div>
                         <SheetDescription className="sr-only">Site navigation</SheetDescription>

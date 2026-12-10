@@ -1,16 +1,16 @@
-import CountUp from '@/components/count-up';
-import ScrollReveal from '@/components/scroll-reveal';
-import { stats, statsSummary } from '@/lib/constants';
+import CountUp from '@/components/animation/count-up';
+import ScrollReveal from '@/components/animation/scroll-reveal';
+import { stats, statsSummary } from '@/content/site';
 
 const itemClass =
-    'flex flex-col-reverse gap-4 border-background/15 even:border-l even:pl-5 sm:gap-5 sm:even:pl-8 lg:border-l lg:pl-8 lg:first:border-l-0 lg:first:pl-0';
+    'flex flex-col-reverse justify-end gap-4 border-background/15 even:border-l even:pl-5 sm:gap-5 sm:even:pl-8 lg:border-l lg:pl-8 lg:first:border-l-0 lg:first:pl-0';
 
 export default function WorkSection() {
     return (
         <section
             id="stats"
             aria-labelledby="stats-heading"
-            className="relative isolate overflow-hidden bg-foreground py-14 text-background sm:py-20 lg:py-24"
+            className="cv-auto relative isolate overflow-hidden bg-foreground py-14 text-background sm:py-20 lg:py-24"
         >
             <div
                 aria-hidden
@@ -21,7 +21,7 @@ export default function WorkSection() {
                 className="pointer-events-none absolute left-1/2 top-0 -z-10 size-160 -translate-x-1/2 -translate-y-1/2 rounded-full bg-brand/10 blur-3xl"
             />
 
-            <div className="mx-auto w-full px-5 sm:px-8 lg:px-[6%]">
+            <div className="mx-auto w-full max-w-400 px-5 sm:px-8 lg:px-[6%]">
                 <ScrollReveal y={16} duration={0.7}>
                     <h2
                         id="stats-heading"

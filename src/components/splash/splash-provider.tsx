@@ -9,6 +9,7 @@ import {
     useSyncExternalStore,
     type ReactNode,
 } from 'react';
+import { MotionConfig } from 'motion/react';
 import { SplashScreen } from '@/components/splash/splash-screen';
 
 type SplashContextValue = {
@@ -56,10 +57,12 @@ export function SplashProvider({ children }: { children: ReactNode }) {
     const visible = mode === 'replay' || (mode === 'auto' && !reduced);
 
     return (
-        <SplashContext.Provider value={value}>
-            {children}
-            {visible && <SplashScreen key={run} onDone={handleDone} />}
-        </SplashContext.Provider>
+        <MotionConfig reducedMotion="user">
+            <SplashContext.Provider value={value}>
+                {children}
+                {visible && <SplashScreen key={run} onDone={handleDone} />}
+            </SplashContext.Provider>
+        </MotionConfig>
     );
 }
 

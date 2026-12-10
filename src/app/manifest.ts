@@ -1,5 +1,5 @@
 import type { MetadataRoute } from 'next';
-import { siteConfig } from '@/lib/constants';
+import { siteConfig } from '@/content/site';
 import { seoData } from '@/lib/seo';
 import { DEFAULT_THEME, THEME_COLORS } from '@/lib/themes';
 
@@ -13,8 +13,9 @@ export default function manifest(): MetadataRoute.Manifest {
         background_color: THEME_COLORS[DEFAULT_THEME],
         theme_color: THEME_COLORS[DEFAULT_THEME],
         icons: [
-            { src: '/icon-192.png', sizes: '192x192', type: 'image/png' },
-            { src: '/icon-512.png', sizes: '512x512', type: 'image/png' },
+            { src: '/brand/bibek-sah-192.png', sizes: '192x192', type: 'image/png' },
+            { src: '/brand/bibek-sah-512.png', sizes: '512x512', type: 'image/png' },
+            { src: '/brand/bibek-sah-maskable-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' },
         ],
     };
 }

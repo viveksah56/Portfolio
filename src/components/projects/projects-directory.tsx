@@ -1,0 +1,142 @@
+'use client';
+
+import Link from 'next/link';
+import { useMemo, useState } from 'react';
+import { ArrowRight, ArrowUpRight } from 'lucide-react';
+import { Badge } from '@/components/ui/badge';
+import type { PortfolioProject } from '@/content/projects';
+import { cn } from '@/lib/utils';
+
+type ProjectsDirectoryProps = {
+    projects: readonly PortfolioProject[];
+};
+
+const MAX_BADGES = 5;
+
+export default function ProjectsDirectory({ projects }: ProjectsDirectoryProps) {
+    const [selectedCategory, setSelectedCategory] = useState<string>('All');
+
+    const categories = useMemo(
+        () => ['All', ...Array.from(new Set(projects.map((project) => project.category)))],
+        [projects],
+    );
+
+    const filtered = useMemo(
+        () =>
+            selectedCategory === 'All'
+                ? projects
+                : projects.filter((project) => project.category === selectedCategory),
+        [projects, selectedCategory],
+    );
+
+    return (
+        <div>
+            <div
+                role="group"
+                aria-label="Filter projects by category"
+                className="flex flex-wrap items-center gap-2"
+            >
+                {categories.map((category) => {
+                    const active = selectedCategory === category;
+                    return (
+                        <button
+                            key={category}
+                            type="button"
+                            onClick={() => setSelectedCategory(category)}
+                            aria-pressed={active}
+                            className={cn(
+                                'inline-flex h-10 items-center rounded-full px-4 text-xs font-medium tracking-[-0.01em] transition-colors outline-none focus-visible:ring-2 focus-visible:ring-ring sm:text-[13px]',
+                                active
+                                    ? 'bg-primary text-primary-foreground shadow-sm'
+                                    : 'border border-border bg-card/60 text-muted-foreground hover:border-brand/50 hover:text-foreground',
+                            )}
+                        >
+                            {category}
+                        </button>
+                    );
+                })}
+            </div>
+
+            <div className="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+                {filtered.map((project) => (
+                    <article
+                        key={project.slug}
+                        className="flex flex-col overflow-hidden rounded-3xl border border-border bg-card/70 shadow-[0_20px_50px_-24px_color-mix(in_oklab,var(--foreground)_30%,transparent)] backdrop-blur-md transition-[border-color,transform] duration-300 hover:-translate-y-0.5 hover:border-brand/40 motion-reduce:transition-none"
+                    >
+                        <div className="flex items-center justify-between gap-3 border-b border-border/80 bg-foreground/3 px-5 py-3.5">
+                            <span className="font-mono text-[11px] font-medium tracking-wider text-muted-foreground uppercase">
+                                {project.index} · {project.category}
+                            </span>
+                            <Badge
+                                variant="outline"
+                                className="h-auto rounded-full border-border px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-[0.08em] text-muted-foreground"
+                            >
+                                {project.url ? 'Live' : 'Case study'}
+                            </Badge>
+                        </div>
+
+                        <div className="flex flex-1 flex-col p-5 sm:p-6">
+                            <h2 className="text-xl font-semibold tracking-[-0.025em] text-foreground sm:text-2xl">
+                                <Link
+                                    href={`/projects/${project.slug}`}
+                                    className="rounded-sm transition-colors hover:text-brand focus-visible:text-brand focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
+                                >
+                                    {project.name}
+                                </Link>
+                            </h2>
+
+                            <p className="mt-1.5 text-sm font-medium text-brand">{project.role}</p>
+
+                            <p className="mt-3 line-clamp-3 text-sm leading-relaxed text-muted-foreground">
+                                {project.description}
+                            </p>
+
+                            <ul aria-label={`${project.name} stack`} className="mt-5 flex flex-wrap gap-1.5">
+                                {project.scope.slice(0, MAX_BADGES).map((tech) => (
+                                    <li key={tech}>
+                                        <Badge
+                                            variant="secondary"
+                                            className="h-auto rounded-full border border-border/70 bg-background/80 px-2.5 py-0.5 text-[11px] font-medium tracking-normal text-muted-foreground"
+                                        >
+                                            {tech}
+                                        </Badge>
+                                    </li>
+                                ))}
+                            </ul>
+
+                            <div className="mt-auto flex flex-wrap items-center justify-between gap-3 border-t border-border/70 pt-4 mt-6">
+                                <Link
+                                    href={`/projects/${project.slug}`}
+                                    aria-label={`Read the ${project.name} case study`}
+                                    className="group inline-flex items-center gap-1.5 rounded-sm text-sm font-semibold text-foreground transition-colors hover:text-brand focus-visible:text-brand focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
+                                >
+                                    Read case study
+                                    <ArrowRight
+                                        className="size-3.5 transition-transform duration-200 group-hover:translate-x-0.5 motion-reduce:transition-none"
+                                        aria-hidden="true"
+                                    />
+                                </Link>
+
+                                {project.url ? (
+                                    <a
+                                        href={project.url}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        aria-label={`Visit ${project.name} (opens in a new tab)`}
+                                        className="group inline-flex items-center gap-1 rounded-sm text-xs font-medium text-muted-foreground transition-colors hover:text-brand focus-visible:text-brand focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
+                                    >
+                                        Visit site
+                                        <ArrowUpRight
+                                            className="size-3.5 transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 motion-reduce:transition-none"
+                                            aria-hidden="true"
+                                        />
+                                    </a>
+                                ) : null}
+                            </div>
+                        </div>
+                    </article>
+                ))}
+            </div>
+        </div>
+    );
+}

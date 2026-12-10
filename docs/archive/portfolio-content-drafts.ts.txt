@@ -1,5 +1,4 @@
-// Superseded by src/lib/constants.ts and src/lib/case-studies.ts.
-// Safe to delete this file in a follow-up commit.
+// Earlier portfolio content. The site reads from src/content/.
 
 export type Project = {
     slug: string;

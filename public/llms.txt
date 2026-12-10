@@ -1,6 +1,6 @@
 # Bibek Sah
 
-> Full Stack Developer in Kathmandu, Nepal with 3 years of professional experience building scalable, production-ready web applications with React.js, Next.js, TypeScript, Java, Spring Boot, Node.js, and Express.js, backed by MongoDB, MySQL, and PostgreSQL.
+> Frontend-focused Full Stack Developer in Kathmandu, Nepal with 3 years of professional experience building production web applications with React.js, Next.js, TypeScript, Java, Spring Boot, and Node.js.
 
 ## About
 - Delivered 13+ production web applications across healthcare, education, e-commerce, and corporate sectors at Dwork IT Solutions (Jan 2023 to Jan 2026)
@@ -10,11 +10,11 @@
 - Studying for a Master of Computer Science and Information Technology (MCSIT) at Pokhara University; open to full-time Full Stack Developer roles
 
 ## Selected projects
-- [ExamNepal](https://www.examsnepal.com): online examination and learning platform with analytics and an admin dashboard
-- [Medishop](https://nepal-medishop-frontend.vercel.app): healthcare e-commerce platform with inventory and order management
-- [BabyCare Marketplace](https://www.thebabycareapp.com): multi-vendor marketplace with role-based dashboards
-- [LooksCart](https://www.lookscart.com): eyewear e-commerce with secure checkout
-- [Dwork-it](https://www.dworkit.com): server-rendered corporate site with structured SEO
+- [LooksCart](https://www.lookscart.com/): eyewear e-commerce with checkout and payment integration
+- [BabyCare Marketplace](https://www.thebabycareapp.com/): multi-vendor marketplace with role-based dashboards
+- [ExamNepal](https://www.examsnepal.com/): online examination and learning platform with analytics and an admin dashboard
+- [D.workLabs](https://www.dworklabs.com/): corporate website showcasing digital and technology services
+- [Medishop case study](https://www.bibeksah1.com.np/projects/medishop): healthcare e-commerce platform with inventory and order management
 
 ## Case studies
 - [ExamNepal](https://www.bibeksah1.com.np/projects/examnepal)
@@ -26,5 +26,5 @@
 ## Links
 - [Portfolio](https://www.bibeksah1.com.np)
 - [GitHub](https://github.com/viveksah56)
-- [LinkedIn](https://www.linkedin.com/in/bibek-s-1067aa1a4)
+- [LinkedIn](https://www.linkedin.com/in/bibeksah/)
 - [Sitemap](https://www.bibeksah1.com.np/sitemap.xml)

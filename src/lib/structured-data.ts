@@ -1,4 +1,6 @@
-import { contactData, educationData, projectsData, siteConfig } from '@/lib/constants';
+import { educationData } from '@/content/experience';
+import { workTimelineProjects } from '@/content/projects';
+import { contactData, siteConfig } from '@/content/site';
 import { seoData } from '@/lib/seo';
 
 const { siteUrl, title, description, socialCard, knowsAbout } = seoData;
@@ -12,7 +14,7 @@ const alumniOf = educationData
         name: item.institution,
     }));
 
-const projectItems = projectsData
+const projectItems = workTimelineProjects
     .filter((project): project is typeof project & { url: string } => 'url' in project && Boolean(project.url))
     .map((project, index) => ({
         '@type': 'ListItem',

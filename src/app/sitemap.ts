@@ -11,12 +11,19 @@ export default function sitemap(): MetadataRoute.Sitemap {
             priority: 1,
             images: [`${seoData.siteUrl}${seoData.socialCard.url}`],
         },
+        {
+            url: `${seoData.siteUrl}/projects`,
+            lastModified: seoData.lastUpdated,
+            changeFrequency: 'monthly',
+            priority: 0.85,
+            images: [`${seoData.siteUrl}${seoData.socialCard.url}`],
+        },
         ...caseStudies.map((study) => ({
             url: `${seoData.siteUrl}/projects/${study.slug}`,
             lastModified: seoData.lastUpdated,
             changeFrequency: 'monthly' as const,
             priority: 0.7,
-            images: [`${seoData.siteUrl}${seoData.socialCard.url}`],
+            images: [`${seoData.siteUrl}/projects/${study.slug}/opengraph-image`],
         })),
     ];
 }

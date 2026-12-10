@@ -3,10 +3,11 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { Suspense } from 'react';
 import { ArrowLeft, ArrowUpRight } from 'lucide-react';
+import ScrollReveal from '@/components/animation/scroll-reveal';
 import Header from '@/components/Header';
 import JsonLd from '@/components/json-ld';
 import { Badge } from '@/components/ui/badge';
-import { siteConfig } from '@/lib/constants';
+import { siteConfig } from '@/content/site';
 import { caseStudies, getCaseStudy } from '@/lib/case-studies';
 import { seoData } from '@/lib/seo';
 
@@ -29,12 +30,13 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   }
 
   const canonicalUrl = `${seoData.siteUrl}/projects/${study.slug}`;
-  const socialImageUrl = `${seoData.siteUrl}${seoData.socialCard.url}`;
-  const pageTitle = `${study.name} — Case Study`;
+  const socialImageUrl = `${seoData.siteUrl}/projects/${study.slug}/opengraph-image`;
+  const pageTitle = `${study.name} — ${study.category} Case Study`;
 
   return {
     title: pageTitle,
     description: study.description,
+    keywords: [study.name, study.category, ...study.scope, ...study.focusAreas, siteConfig.name],
     openGraph: {
       title: pageTitle,
       description: study.description,
@@ -67,7 +69,8 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
 const labelClass = 'text-[11px] font-semibold uppercase tracking-[0.2em] text-muted-foreground sm:text-xs';
 
-function CaseStudyContent({ slug }: { slug: string }) {
+async function CaseStudyContent({ params }: { params: Promise<{ slug: string }> }) {
+  const { slug } = await params;
   const study = getCaseStudy(slug);
   if (!study) notFound();
 
@@ -114,12 +117,12 @@ function CaseStudyContent({ slug }: { slug: string }) {
       tabIndex={-1}
       className="min-h-svh bg-background px-6 text-foreground outline-none selection:bg-brand selection:text-white md:px-24"
     >
-      <div className="mx-auto max-w-5xl pt-32 pb-16 sm:pt-40">
+      <div className="mx-auto max-w-5xl pt-28 pb-20 sm:pt-36">
         <article>
           {/* Back navigation */}
           <Link
             className="mb-12 inline-flex items-center gap-1.5 rounded-sm text-sm text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-            href="/#work"
+            href="/projects"
           >
             <ArrowLeft className="size-4" aria-hidden="true" />
             All projects
@@ -131,7 +134,7 @@ function CaseStudyContent({ slug }: { slug: string }) {
               {study.category}
             </span>
             <Badge variant="outline" className="rounded-full">
-              Live production
+              {study.url ? 'Live production' : 'Case study'}
             </Badge>
           </div>
 
@@ -183,6 +186,7 @@ function CaseStudyContent({ slug }: { slug: string }) {
           </div>
 
           {/* System architecture */}
+          <ScrollReveal y={28}>
           <section aria-labelledby="architecture-heading" className="mb-16">
             <h2
               id="architecture-heading"
@@ -225,8 +229,10 @@ function CaseStudyContent({ slug }: { slug: string }) {
               </div>
             </div>
           </section>
+          </ScrollReveal>
 
           {/* Narrative sections */}
+          <ScrollReveal y={24}>
           <section aria-labelledby="challenge-heading" className="mb-16">
             <h2 id="challenge-heading" className="mb-6 font-mono text-xs uppercase tracking-wider text-muted-foreground">
               The Challenge
@@ -235,7 +241,9 @@ function CaseStudyContent({ slug }: { slug: string }) {
               {study.challenge}
             </p>
           </section>
+          </ScrollReveal>
 
+          <ScrollReveal y={24}>
           <section aria-labelledby="process-heading" className="mb-16">
             <h2 id="process-heading" className="mb-6 font-mono text-xs uppercase tracking-wider text-muted-foreground">
               The Process
@@ -256,7 +264,9 @@ function CaseStudyContent({ slug }: { slug: string }) {
               ))}
             </ol>
           </section>
+          </ScrollReveal>
 
+          <ScrollReveal y={24}>
           <section aria-labelledby="outcome-heading" className="mb-16">
             <h2 id="outcome-heading" className="mb-6 font-mono text-xs uppercase tracking-wider text-muted-foreground">
               The Outcome
@@ -265,7 +275,9 @@ function CaseStudyContent({ slug }: { slug: string }) {
               {study.outcome}
             </p>
           </section>
+          </ScrollReveal>
 
+          <ScrollReveal y={24}>
           <section aria-labelledby="highlights-heading" className="mb-16">
             <h2 id="highlights-heading" className="mb-6 font-mono text-xs uppercase tracking-wider text-muted-foreground">
               Highlights
@@ -279,7 +291,9 @@ function CaseStudyContent({ slug }: { slug: string }) {
               ))}
             </dl>
           </section>
+          </ScrollReveal>
 
+          <ScrollReveal y={24}>
           <section aria-labelledby="reflection-heading" className="mb-16">
             <h2 id="reflection-heading" className="mb-6 font-mono text-xs uppercase tracking-wider text-muted-foreground">
               Reflection
@@ -288,23 +302,26 @@ function CaseStudyContent({ slug }: { slug: string }) {
               {study.reflection}
             </p>
           </section>
+          </ScrollReveal>
 
-          <a
-            href={study.url}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label={`Visit ${study.name} at ${study.urlLabel} (opens in a new tab)`}
-            className="group mt-10 inline-flex w-fit items-center gap-3 border-b-2 border-foreground/80 pb-2.5 text-[17px] font-semibold tracking-[-0.022em] text-foreground transition-colors hover:border-brand hover:text-brand focus-visible:border-brand focus-visible:text-brand"
-          >
-            Visit project
-            <ArrowUpRight
-              className="size-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
-              aria-hidden="true"
-            />
-            <span className="text-[15px] font-medium text-muted-foreground group-hover:text-brand">
-              {study.urlLabel}
-            </span>
-          </a>
+          {study.url && (
+              <a
+                href={study.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`Visit ${study.name} (opens in a new tab)`}
+                className="group mt-10 inline-flex w-fit items-center gap-3 rounded-sm border-b-2 border-foreground/80 pb-2.5 text-[17px] font-semibold tracking-[-0.022em] text-foreground transition-colors hover:border-brand hover:text-brand focus-visible:border-brand focus-visible:text-brand focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
+              >
+                Visit project
+                <ArrowUpRight
+                  className="size-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                  aria-hidden="true"
+                />
+                <span className="text-[15px] font-medium text-muted-foreground group-hover:text-brand">
+                  {study.urlLabel}
+                </span>
+              </a>
+          )}
 
           <section aria-labelledby="more-projects" className="mt-20 border-t border-border pt-10 sm:mt-28">
             <h2 id="more-projects" className={labelClass}>
@@ -315,7 +332,7 @@ function CaseStudyContent({ slug }: { slug: string }) {
                 <li key={item.slug}>
                   <Link
                     href={`/projects/${item.slug}`}
-                    className="text-[17px] font-semibold tracking-[-0.022em] text-foreground transition-colors hover:text-brand focus-visible:text-brand"
+                    className="rounded-sm text-[17px] font-semibold tracking-[-0.022em] text-foreground transition-colors hover:text-brand focus-visible:text-brand focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
                   >
                     {item.name}
                   </Link>
@@ -331,8 +348,7 @@ function CaseStudyContent({ slug }: { slug: string }) {
   );
 }
 
-export default async function CaseStudyPage({ params }: PageProps) {
-  const { slug } = await params;
+export default function CaseStudyPage({ params }: PageProps) {
   return (
     <>
       <Header />
@@ -345,7 +361,7 @@ export default async function CaseStudyPage({ params }: PageProps) {
           </div>
         }
       >
-        <CaseStudyContent slug={slug} />
+        <CaseStudyContent params={params} />
       </Suspense>
     </>
   );

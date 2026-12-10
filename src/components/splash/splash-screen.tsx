@@ -1,7 +1,8 @@
 'use client';
 
-import { useCallback, useEffect, useRef, useState, type CSSProperties } from 'react';
-import { siteConfig } from '@/lib/constants';
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { SplashTerminal } from '@/components/splash/splash-terminal';
+import { siteConfig } from '@/content/site';
 import { cn } from '@/lib/utils';
 
 export type SplashStage = {
@@ -28,7 +29,6 @@ export type SplashScreenProps = {
 };
 
 const HANDLE = siteConfig.name.toLowerCase().replace(/\s+/g, '.');
-const SECONDS_PER_PERCENT = 0.027;
 
 export const DEFAULT_STAGES: readonly SplashStage[] = [
     { to: 30, durationMs: 600, ease: (t) => 1 - (1 - t) ** 3 },
@@ -116,86 +116,7 @@ function MatrixRain() {
         };
     }, []);
 
-    return <canvas ref={ref} aria-hidden="true" className="absolute inset-0 size-full opacity-25" />;
-}
-
-function ScrambleText({ text, durationMs = 800 }: { text: string; durationMs?: number }) {
-    const ref = useRef<HTMLSpanElement>(null);
-
-    useEffect(() => {
-        const element = ref.current;
-        if (!element) return;
-
-        const charset = 'ABCDEF0123456789#$%&*<>/';
-        const start = performance.now();
-        let raf = 0;
-
-        const step = (now: number) => {
-            const t = Math.min(1, (now - start) / durationMs);
-            const reveal = Math.floor(t * text.length);
-            let out = '';
-            for (let i = 0; i < text.length; i += 1) {
-                const char = text[i]!;
-                out += i < reveal || char === ' ' ? char : charset[Math.floor(Math.random() * charset.length)];
-            }
-            element.textContent = out;
-            if (t < 1) raf = requestAnimationFrame(step);
-        };
-
-        raf = requestAnimationFrame(step);
-        return () => cancelAnimationFrame(raf);
-    }, [text, durationMs]);
-
-    return <span ref={ref}>{text}</span>;
-}
-
-function TerminalLine({ line }: { line: SplashLine }) {
-    const time = (line.at * SECONDS_PER_PERCENT).toFixed(3);
-
-    let tag = '';
-    if (line.kind === 'cmd') tag = '$';
-    else if (line.kind === 'ok') tag = '[ OK ]';
-    else if (line.kind === 'info') tag = '[INFO]';
-    else if (line.kind === 'final') tag = '>';
-
-    const tagClass = line.kind === 'info' ? 'text-muted-foreground' : 'text-brand';
-
-    let body;
-    if (line.kind === 'cmd') {
-        body = (
-            <span className="term-type text-foreground" style={{ '--n': line.text.length } as CSSProperties}>
-                {line.text}
-            </span>
-        );
-    } else if (line.kind === 'final') {
-        body = (
-            <span className="font-semibold tracking-[0.2em] text-brand">
-                <ScrambleText text={line.text} />
-            </span>
-        );
-    } else {
-        body = (
-            <span
-                lang={line.lang}
-                className={cn(
-                    'min-w-0 break-words',
-                    line.kind === 'out' ? 'text-foreground/80' : 'text-muted-foreground',
-                )}
-            >
-                {line.text}
-            </span>
-        );
-    }
-
-    return (
-        <p className="term-line flex gap-2 sm:gap-3">
-            <span className="hidden w-[9ch] shrink-0 text-muted-foreground/50 tabular-nums select-none sm:inline">
-                [{time.padStart(7, ' ')}]
-            </span>
-            <span className={cn('w-[6ch] shrink-0 select-none', tagClass)}>{tag}</span>
-            {body}
-        </p>
-    );
+    return <canvas ref={ref} aria-hidden="true" className="absolute inset-0 size-full opacity-20" />;
 }
 
 export function SplashScreen({
@@ -319,69 +240,19 @@ export function SplashScreen({
                 {loadingLabel}
             </p>
 
-            <div className="relative mx-auto flex h-full w-full max-w-4xl flex-col px-5 pt-[max(1rem,env(safe-area-inset-top))] pb-[max(1.25rem,env(safe-area-inset-bottom))] transition-[opacity,transform] duration-300 group-data-[phase=fade]:scale-[0.985] group-data-[phase=fade]:opacity-0 group-data-[phase=lift]:opacity-0 sm:px-8">
-                <div className="flex items-center justify-between gap-3">
-                    <span className="min-w-0 truncate text-[11px] text-muted-foreground sm:text-xs">
-                        <span className="text-brand">{HANDLE}</span>@portfolio:~$
-                    </span>
-
-                    <div className="flex shrink-0 items-center gap-3">
-                        <span className="hidden items-center gap-2 text-[11px] text-muted-foreground md:inline-flex">
-                            <span className="relative flex size-1.5">
-                                <span className="absolute inline-flex size-full animate-ping rounded-full bg-brand opacity-70 motion-reduce:animate-none" />
-                                <span className="relative inline-flex size-1.5 rounded-full bg-brand" />
-                            </span>
-                            {status}
-                        </span>
-                        <button
-                            ref={skipRef}
-                            type="button"
-                            onClick={exit}
-                            className="rounded-md bg-foreground/8 px-2.5 py-1 text-[11px] text-muted-foreground transition-colors hover:bg-foreground/15 hover:text-foreground focus-visible:outline-2 focus-visible:outline-ring"
-                        >
-                            {skipLabel}
-                            <kbd className="ml-1.5 hidden text-[10px] opacity-60 sm:inline">ESC</kbd>
-                        </button>
-                    </div>
-                </div>
-
-                <div
-                    aria-hidden="true"
-                    className="term-body flex min-h-0 flex-1 flex-col justify-end gap-1.5 overflow-hidden py-6 text-xs leading-relaxed sm:text-[13px]"
-                >
-                    {shown.map((line, index) => (
-                        <TerminalLine key={`${index}-${line.text}`} line={line} />
-                    ))}
-                    {phase === 'run' && (
-                        <p className="flex gap-2 sm:gap-3">
-                            <span className="hidden w-[9ch] shrink-0 sm:inline" />
-                            <span className="w-[6ch] shrink-0 text-brand select-none">$</span>
-                            <span className="term-cursor" />
-                        </p>
-                    )}
-                </div>
-
-                <div>
-                    <div className="mb-3 flex items-end justify-between">
-                        <span className="text-[11px] tracking-widest text-muted-foreground uppercase sm:text-xs">
-                            {loadingLabel}
-                        </span>
-                        <span
-                            aria-hidden="true"
-                            className="flex items-baseline text-5xl leading-none text-foreground tabular-nums sm:text-6xl lg:text-7xl"
-                        >
-                            <span ref={valueRef}>000</span>
-                            <span className="ml-1 text-xl text-muted-foreground sm:text-2xl">%</span>
-                        </span>
-                    </div>
-                    <div className="h-1 w-full overflow-hidden rounded-full bg-foreground/10">
-                        <div
-                            ref={barRef}
-                            className="h-full origin-left rounded-full bg-brand will-change-transform"
-                            style={{ transform: 'scaleX(0)' }}
-                        />
-                    </div>
-                </div>
+            <div className="relative flex h-dvh w-screen flex-col pt-[env(safe-area-inset-top)] pb-[env(safe-area-inset-bottom)] transition-[opacity,transform] duration-300 group-data-[phase=fade]:scale-[0.985] group-data-[phase=fade]:opacity-0 group-data-[phase=lift]:opacity-0">
+                <SplashTerminal
+                    handle={HANDLE}
+                    status={status}
+                    skipLabel={skipLabel}
+                    loadingLabel={loadingLabel}
+                    lines={shown}
+                    running={phase === 'run'}
+                    onSkip={exit}
+                    skipRef={skipRef}
+                    barRef={barRef}
+                    valueRef={valueRef}
+                />
             </div>
         </div>
     );

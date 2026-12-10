@@ -4,6 +4,9 @@ const nextConfig: NextConfig = {
 
     experimental: {
         agentFeedback: true,
+        agentUpgrade: 'security',
+        inlineCss: true,
+        optimizePackageImports: ['lucide-react', 'motion', '@base-ui/react'],
     },
     cacheComponents: true,
     partialPrefetching: true,

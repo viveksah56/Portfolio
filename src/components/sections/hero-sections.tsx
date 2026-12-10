@@ -1,27 +1,19 @@
 import Link from 'next/link';
 import type { ReactNode } from 'react';
-import { ArrowRight, FileText, Mail } from 'lucide-react';
+import CountUp from '@/components/animation/count-up';
+import HeroActions from '@/components/hero/hero-actions';
 import HeroBackdrop from '@/components/hero-backdrop';
-import ScrollReveal from '@/components/scroll-reveal';
-import { buttonVariants } from '@/components/ui/button';
-import { siteConfig } from '@/lib/constants';
+import { Badge } from '@/components/ui/badge';
+import { siteConfig } from '@/content/site';
 import { heroStack, heroStats } from '@/lib/hero';
-import { cn } from '@/lib/utils';
 
 const emailHref = `mailto:${siteConfig.email}?subject=${encodeURIComponent('Project inquiry')}`;
 
-const primaryButtonClass = cn(
-    buttonVariants({ size: 'lg' }),
-    'type-button h-11 w-full gap-2 rounded-full bg-primary px-5 text-primary-foreground transition-[transform,box-shadow,background-color] duration-300 hover:-translate-y-0.5 hover:bg-primary/90 hover:shadow-[0_8px_20px_-6px_color-mix(in_oklab,var(--foreground)_45%,transparent)] active:translate-y-0 motion-reduce:transition-none sm:w-auto sm:px-6',
-);
-
-const secondaryButtonClass = cn(
-    buttonVariants({ variant: 'outline', size: 'lg' }),
-    'type-button h-11 w-full gap-2 rounded-full border-border bg-background/80 px-5 text-foreground transition-[transform,box-shadow,border-color,color] duration-300 hover:-translate-y-0.5 hover:border-brand/60 hover:text-brand motion-reduce:transition-none sm:w-auto sm:px-6',
-);
-
-const textLinkClass =
-    'type-button inline-flex w-fit items-center gap-2 border-b-2 border-foreground/70 pb-2 text-foreground transition-colors hover:border-brand hover:text-brand focus-visible:border-brand focus-visible:text-brand';
+function parseStat(raw: string): { value: number; suffix: string } {
+    const match = /^(\d+)(.*)$/.exec(raw.trim());
+    if (!match) return { value: 0, suffix: raw };
+    return { value: Number(match[1]), suffix: match[2] ?? '' };
+}
 
 function Key({ children }: { children: ReactNode }) {
     return <span className="text-brand">{children}</span>;
@@ -71,7 +63,7 @@ function DeveloperCard() {
                             <Str>{siteConfig.name}</Str>
                             <Dim>,</Dim>
                         </span>
-                        <span className="block pl-5">
+                        <span className="block pl-5 whitespace-pre-wrap">
                             <Key>role</Key>
                             <Dim>{': '}</Dim>
                             <Str>{siteConfig.role}</Str>
@@ -89,7 +81,7 @@ function DeveloperCard() {
                             <Str>End to end</Str>
                             <Dim>,</Dim>
                         </span>
-                        <span className="block pl-5">
+                        <span className="block pl-5 whitespace-pre-wrap">
                             <Key>stack</Key>
                             <Dim>{': ['}</Dim>
                             {heroStack.map((item, index) => (
@@ -136,89 +128,55 @@ export default function HeroSections() {
             <div className="mx-auto flex w-full max-w-400 flex-1 flex-col px-5 sm:px-8 lg:px-[6%]">
                 <div className="grid flex-1 items-center gap-12 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,0.8fr)] lg:gap-16">
                     <div className="flex min-w-0 flex-col">
-                        <ScrollReveal y={16} duration={0.7}>
-                            <p className="font-mono text-xs tracking-[0.18em] text-muted-foreground uppercase sm:text-[13px]">
-                                {siteConfig.role} · {siteConfig.location}
-                            </p>
-                        </ScrollReveal>
+                        <p className="font-mono text-xs tracking-[0.18em] text-muted-foreground uppercase sm:text-[13px]">
+                            {siteConfig.location}
+                        </p>
 
-                        <ScrollReveal className="mt-5" y={12} delay={100}>
-                            <p className="inline-flex w-fit items-center gap-2 rounded-full bg-brand/10 px-3.5 py-1.5 text-[13px] font-medium text-brand ring-1 ring-brand/25">
-                                <span aria-hidden className="relative flex size-2">
-                                    <span className="absolute inline-flex size-full animate-ping rounded-full bg-brand opacity-60 motion-reduce:animate-none" />
-                                    <span className="relative inline-flex size-2 rounded-full bg-brand" />
-                                </span>
-                                Open to full-time Full Stack roles
-                            </p>
-                        </ScrollReveal>
+                        <p className="mt-5 inline-flex w-fit items-center gap-2 rounded-full bg-brand/10 px-3.5 py-1.5 text-[13px] font-medium text-brand ring-1 ring-brand/25">
+                            <span aria-hidden className="relative flex size-2">
+                                <span className="absolute inline-flex size-full animate-ping rounded-full bg-brand opacity-60 motion-reduce:animate-none" />
+                                <span className="relative inline-flex size-2 rounded-full bg-brand" />
+                            </span>
+                            Open to full-time Full Stack roles
+                        </p>
 
                         <h1 className="type-display mt-7 text-foreground sm:mt-9">
-                            <span className="sr-only">
-                                {siteConfig.name}, {siteConfig.role} in {siteConfig.location}.{' '}
-                            </span>
-                            {siteConfig.headline.map((line) => (
-                                <span key={line} className="block">
-                                    {line}
-                                </span>
-                            ))}
-                            <span className="relative inline-block text-brand">
-                                {siteConfig.highlight}
+                            <span className="block">{siteConfig.name}{' — '}</span>
+                            <span className="relative block text-brand">
+                                {siteConfig.role}
                                 <span aria-hidden className="hero-underline" />
                             </span>
                         </h1>
 
-                        <ScrollReveal className="mt-7 sm:mt-9" y={24} delay={200}>
-                            <p className="type-subhead max-w-[46ch] text-muted-foreground lg:max-w-[52ch]">
-                                {siteConfig.description}
-                            </p>
-                        </ScrollReveal>
+                        <p className="type-subhead mt-7 max-w-[46ch] text-muted-foreground sm:mt-9 lg:max-w-[52ch]">
+                            {siteConfig.description}
+                        </p>
 
-                        <ScrollReveal className="mt-8 sm:mt-10" y={24} delay={320}>
-                            <div className="flex flex-col items-stretch gap-4 sm:flex-row sm:flex-wrap sm:items-center sm:gap-5">
-                                <Link href="#work" className={primaryButtonClass}>
-                                    View selected work
-                                    <ArrowRight className="size-4" aria-hidden="true" />
-                                </Link>
+                        <HeroActions emailHref={emailHref} className="mt-8 sm:mt-10" />
 
-                                <a
-                                    href="/Bibek-Sah-Resume.pdf"
-                                    download="Bibek-Sah-Resume.pdf"
-                                    className={secondaryButtonClass}
-                                    aria-label="Download Bibek Sah's resume PDF"
-                                >
-                                    <FileText className="size-4" aria-hidden="true" />
-                                    Download résumé
-                                </a>
-
-                                <a href={emailHref} className={textLinkClass}>
-                                    <Mail className="size-4.5" aria-hidden="true" />
-                                    Email me
-                                </a>
-                            </div>
-                        </ScrollReveal>
-
-                        <ScrollReveal className="mt-8 lg:hidden" y={16} delay={400}>
-                            <ul aria-label="Core stack" className="flex flex-wrap gap-2">
-                                {heroStack.map((item) => (
-                                    <li
-                                        key={item}
-                                        className="rounded-full bg-foreground/6 px-3 py-1 font-mono text-xs text-muted-foreground"
+                        <ul aria-label="Core stack" className="mt-5 flex flex-wrap gap-1.5">
+                            {heroStack.map((item) => (
+                                <li key={item}>
+                                    <Badge
+                                        variant="secondary"
+                                        className="h-auto rounded-full border border-border/70 bg-card/70 px-2.5 py-0.5 font-mono text-[11px] font-medium tracking-normal text-muted-foreground transition-colors hover:border-brand/50 hover:text-foreground"
                                     >
                                         {item}
-                                    </li>
-                                ))}
-                            </ul>
-                        </ScrollReveal>
+                                    </Badge>
+                                </li>
+                            ))}
+                        </ul>
                     </div>
 
-                    <ScrollReveal className="hidden lg:block" y={24} delay={300}>
+                    <div className="hidden lg:block">
                         <DeveloperCard />
-                    </ScrollReveal>
+                    </div>
                 </div>
 
-                <ScrollReveal className="mt-12 sm:mt-14" y={16} delay={440}>
-                    <dl className="grid grid-cols-3 gap-x-4 gap-y-8 sm:gap-x-8">
-                        {heroStats.map((stat) => (
+                <dl className="mt-12 grid grid-cols-1 gap-x-4 gap-y-6 min-[400px]:grid-cols-3 sm:mt-14 sm:gap-x-8">
+                    {heroStats.map((stat, index) => {
+                        const parsed = parseStat(stat.value);
+                        return (
                             <div
                                 key={stat.label}
                                 className="flex flex-col gap-2 before:mb-2 before:block before:h-0.5 before:w-6 before:rounded-full before:bg-brand before:content-['']"
@@ -226,25 +184,25 @@ export default function HeroSections() {
                                 <dt className="order-2 text-[13px] leading-snug text-muted-foreground sm:text-sm">
                                     {stat.label}
                                 </dt>
-                                <dd className="order-1 font-heading text-4xl leading-none text-foreground tabular-nums sm:text-5xl">
-                                    {stat.value}
+                                <dd className="order-1 font-heading text-3xl leading-none text-foreground tabular-nums min-[400px]:text-4xl sm:text-5xl">
+                                    <CountUp value={parsed.value} suffix={parsed.suffix} delay={index * 120} />
                                 </dd>
                             </div>
-                        ))}
-                    </dl>
-                </ScrollReveal>
+                        );
+                    })}
+                </dl>
 
-                <ScrollReveal className="mt-auto pt-12 sm:pt-14" y={12} delay={520}>
+                <div className="mt-auto pt-12 sm:pt-14">
                     <Link
                         href="#story"
-                        className="type-caption group flex w-fit items-center gap-4 font-semibold tracking-[0.2em] text-muted-foreground uppercase transition-colors hover:text-foreground focus-visible:text-foreground"
+                        className="type-caption group flex w-fit items-center gap-4 rounded-sm font-semibold tracking-[0.2em] text-muted-foreground uppercase transition-colors hover:text-foreground focus-visible:text-foreground focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
                     >
                         Scroll to begin
                         <span aria-hidden className="relative h-px w-12 bg-foreground/20 sm:w-16">
                             <span className="absolute top-0 left-0 h-px w-3 bg-brand transition-[width] duration-500 group-hover:w-full motion-reduce:transition-none" />
                         </span>
                     </Link>
-                </ScrollReveal>
+                </div>
             </div>
         </section>
     );

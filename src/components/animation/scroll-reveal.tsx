@@ -23,8 +23,8 @@ export function ScrollReveal({
                                  x = 0,
                                  scale = 1,
                                  duration = 0.8,
-                                 amount = 0.15,
-                                 once = true,
+                                 amount = 0.1,
+                                 once = false,
                              }: ScrollRevealProps) {
     const reduce = useReducedMotion();
 
@@ -33,7 +33,7 @@ export function ScrollReveal({
             className={className}
             initial={{ opacity: 0, y: reduce ? 0 : y, x: reduce ? 0 : x, scale: reduce ? 1 : scale }}
             whileInView={{ opacity: 1, y: 0, x: 0, scale: 1 }}
-            viewport={{ once, amount, margin: '0px 0px -8% 0px' }}
+            viewport={{ once, amount, margin: '0px 0px -4% 0px' }}
             transition={{
                 duration: reduce ? 0 : duration,
                 delay: reduce ? 0 : delay / 1000,
