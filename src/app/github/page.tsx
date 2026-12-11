@@ -6,7 +6,7 @@ import { GithubActivity } from '@/features/github';
 import { siteConfig } from '@/content/site';
 import { seoData } from '@/lib/seo';
 
-const pageTitle = 'GitHub Profile';
+const pageTitle = 'GitHub Activity';
 const pageDescription = `Explore ${siteConfig.name}'s public GitHub contributions, activity, and development stats.`;
 const canonicalUrl = `${seoData.siteUrl}/github`;
 
@@ -46,25 +46,24 @@ export default function GithubPage() {
     return (
         <>
             <Header />
-            <main id="main" tabIndex={-1} className="min-h-svh bg-background text-foreground outline-none">
-                <div className="mx-auto w-full max-w-400 px-5 pt-28 pb-20 sm:px-8 sm:pt-36 lg:px-[6%]">
+            <main id="main" tabIndex={-1} className="min-h-svh bg-background text-foreground focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring">
+                <div className="mx-auto w-full max-w-6xl px-5 pt-24 pb-24 sm:px-8 sm:pt-32">
                     <Link
-                        href="/"
-                        className="mb-8 inline-flex items-center gap-1.5 rounded-sm text-sm text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
+                        href="/profile"
+                        className="mb-6 inline-flex items-center gap-1.5 rounded-sm text-sm text-muted-foreground transition-colors hover:text-brand focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
                     >
                         <ArrowLeft className="size-4" aria-hidden="true" />
-                        Back to portfolio
+                        Back to profile
                     </Link>
 
-                    <p className="type-caption font-semibold uppercase tracking-[0.2em] text-muted-foreground sm:text-sm">
-                        Profile
-                    </p>
-                    <h1 className="type-display mt-4 text-foreground">GitHub activity</h1>
-                    <p className="type-subhead mt-5 max-w-[54ch] text-muted-foreground">
-                        Recent contributions, development activity, and profile statistics.
-                    </p>
+                    <header className="border-b border-border pb-6 sm:pb-8">
+                        <h1 className="text-4xl font-semibold tracking-tight sm:text-5xl">GitHub activity</h1>
+                        <p className="mt-3 max-w-xl text-sm leading-relaxed text-muted-foreground sm:text-base">
+                            A year of contributions, repository activity, and pinned projects.
+                        </p>
+                    </header>
 
-                    <div className="mt-10 sm:mt-12">
+                    <div className="mt-6 sm:mt-8">
                         <GithubActivity view="profile" />
                     </div>
                 </div>

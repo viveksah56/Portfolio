@@ -1,12 +1,12 @@
-import { ContributionLevel, GithubContributionDay } from "./github.types";
+import type { ContributionLevel, GithubContributionDay } from "./github.types";
 
 
 export const LEVEL_CLASSES: Record<ContributionLevel, string> = {
     NONE: 'bg-muted',
-    FIRST_QUARTILE: 'bg-emerald-900',
-    SECOND_QUARTILE: 'bg-emerald-700',
-    THIRD_QUARTILE: 'bg-emerald-500',
-    FOURTH_QUARTILE: 'bg-emerald-300',
+    FIRST_QUARTILE: 'bg-brand/25',
+    SECOND_QUARTILE: 'bg-brand/50',
+    THIRD_QUARTILE: 'bg-brand/75',
+    FOURTH_QUARTILE: 'bg-brand',
 };
 
 export const LEVELS = Object.keys(LEVEL_CLASSES) as ContributionLevel[];

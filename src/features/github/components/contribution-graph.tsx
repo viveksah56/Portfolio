@@ -1,6 +1,10 @@
-import { GithubContributionDay } from "../github.types";
-import { getMonthLabels, getLeadingEmptyDays, LEVEL_CLASSES, LEVELS } from "../github.utils";
+'use client';
 
+import { useRef, type CSSProperties } from 'react';
+import { useInView } from 'motion/react';
+import type { GithubContributionDay } from '../github.types';
+import { getMonthLabels, getLeadingEmptyDays, LEVEL_CLASSES, LEVELS } from '../github.utils';
+import styles from './contribution-graph.module.css';
 
 type ContributionGraphProps = {
     weeks: GithubContributionDay[][];
@@ -8,46 +12,77 @@ type ContributionGraphProps = {
 };
 
 export function ContributionGraph({ weeks, total }: ContributionGraphProps) {
-    const labels = getMonthLabels(weeks);
-    const leadingEmptyDays = getLeadingEmptyDays(weeks[0]);
+    const calendarRef = useRef<HTMLDivElement>(null);
+    const revealed = useInView(calendarRef, { once: true, amount: 0.3 });
+    const calendarWeeks = weeks.filter((week) => week.length > 0);
+
+    if (calendarWeeks.length === 0) {
+        return <p className="text-sm text-muted-foreground">No contribution dates are available.</p>;
+    }
+
+    const labels = getMonthLabels(calendarWeeks);
+    const leadingEmptyDays = getLeadingEmptyDays(calendarWeeks[0]);
 
     return (
         <div className="space-y-3">
-            <div className="overflow-x-auto pb-2">
-                <div className="w-max">
-                    <div className="mb-2 grid grid-flow-col gap-[3px]" aria-hidden="true">
+            <div
+                role="region"
+                aria-label="Scrollable contribution calendar"
+                tabIndex={0}
+                className="overflow-x-auto rounded-sm pb-2 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
+            >
+                <div className="min-w-[605px] space-y-2">
+                    <div
+                        className={styles.calendar}
+                        style={{ '--week-count': calendarWeeks.length } as CSSProperties}
+                        aria-hidden="true"
+                    >
                         {labels.map((label, index) => (
-                            <span key={index} className="relative block h-4 w-3">
-                                {label && (
-                                    <span className="absolute left-0 text-xs text-muted-foreground">{label}</span>
-                                )}
+                            <span key={calendarWeeks[index][0].date} className="relative block h-4">
+                                {label ? (
+                                    <span className={`absolute font-mono text-xs text-muted-foreground ${index >= calendarWeeks.length - 2 ? 'right-0' : 'left-0'}`}>
+                                        {label}
+                                    </span>
+                                ) : null}
                             </span>
                         ))}
                     </div>
                     <div
+                        ref={calendarRef}
                         role="img"
                         aria-label={`${total} contributions in the last year`}
-                        className="grid grid-flow-col grid-rows-7 gap-[3px]"
+                        className={styles.calendar}
+                        data-revealed={revealed}
+                        style={{ '--week-count': calendarWeeks.length } as CSSProperties}
                     >
-                        {Array.from({ length: leadingEmptyDays }, (_, index) => (
-                            <span key={`empty-${index}`} className="size-3" />
-                        ))}
-                        {weeks.flat().map((day) => (
-                            <span
-                                key={day.date}
-                                title={`${day.contributionCount} contributions on ${day.date}`}
-                                className={`size-3 rounded-[3px] ${LEVEL_CLASSES[day.contributionLevel]}`}
-                            />
+                        {calendarWeeks.map((week, index) => (
+                            <div
+                                key={week[0].date}
+                                className={styles.week}
+                                style={{ '--week-delay': `${index * 9}ms` } as CSSProperties}
+                            >
+                                {week.map((day, dayIndex) => (
+                                    <span
+                                        key={day.date}
+                                        title={`${day.contributionCount} contributions on ${day.date}`}
+                                        className={`${styles.day} ${LEVEL_CLASSES[day.contributionLevel]}`}
+                                        style={index === 0 ? { gridRowStart: leadingEmptyDays + dayIndex + 1 } : undefined}
+                                    />
+                                ))}
+                            </div>
                         ))}
                     </div>
                 </div>
             </div>
-            <div className="flex items-center justify-end gap-1.5 text-xs text-muted-foreground">
-                <span>Less</span>
-                {LEVELS.map((level) => (
-                    <span key={level} className={`size-3 rounded-[3px] ${LEVEL_CLASSES[level]}`} />
-                ))}
-                <span>More</span>
+            <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 text-xs text-muted-foreground">
+                <span>Each cell is one day</span>
+                <div className="flex items-center gap-1.5">
+                    <span>Less</span>
+                    {LEVELS.map((level) => (
+                        <span key={level} className={`size-2.5 rounded-xs ${LEVEL_CLASSES[level]}`} aria-hidden="true" />
+                    ))}
+                    <span>More</span>
+                </div>
             </div>
         </div>
     );

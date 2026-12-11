@@ -1,7 +1,8 @@
 'use client';
 
-import { ArrowUpRight, FolderGit2, GitCommitHorizontal, Star, Users } from 'lucide-react';
+import { ArrowUpRight, CalendarDays, CodeXml, FolderGit2, GitCommitHorizontal, Pin, Star, Users } from 'lucide-react';
 import Link from 'next/link';
+import { motion, useReducedMotion } from 'motion/react';
 import { useGithubProfile } from '../hooks/use-github-profile';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { GITHUB } from '@/content/site';
@@ -25,11 +26,13 @@ type GithubActivityProps = {
 
 export function GithubActivity({ view = 'overview', headingLevel = view === 'profile' ? 2 : 3 }: GithubActivityProps) {
     const { data, isPending, isError, refetch } = useGithubProfile();
+    const reducedMotion = useReducedMotion();
+    const isProfile = view === 'profile';
 
     if (isPending) {
         return (
             <div
-                className={`${view === 'profile' ? 'h-96' : 'h-64'} animate-pulse rounded-2xl bg-muted motion-reduce:animate-none`}
+                className={`${isProfile ? 'h-96' : 'h-64'} animate-pulse rounded-2xl bg-muted motion-reduce:animate-none`}
                 aria-busy="true"
             />
         );
@@ -49,7 +52,6 @@ export function GithubActivity({ view = 'overview', headingLevel = view === 'pro
         );
     }
 
-    const isProfile = view === 'profile';
     const Heading = headingLevel === 2 ? 'h2' : 'h3';
     const LanguagesHeading = headingLevel === 2 ? 'h3' : 'h4';
 
@@ -64,15 +66,19 @@ export function GithubActivity({ view = 'overview', headingLevel = view === 'pro
     ] : [];
 
     return (
-        <section aria-labelledby="github-heading" className="space-y-6 rounded-2xl border border-border bg-card p-5 sm:p-7">
-            <header className="flex flex-wrap items-start justify-between gap-3">
+        <section aria-labelledby="github-heading" className={isProfile ? 'space-y-6 sm:space-y-8' : 'flex h-full flex-col gap-5 rounded-2xl border border-border bg-card p-5 sm:p-6'}
+        >
+            <header className={isProfile
+                ? 'flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-border bg-card p-4 sm:p-5'
+                : 'flex flex-wrap items-start justify-between gap-3'}
+            >
                 <div className="flex min-w-0 items-center gap-3">
-                    <div className="grid size-11 shrink-0 place-items-center rounded-xl border border-border bg-background">
+                    <div className="grid size-11 shrink-0 place-items-center rounded-xl border border-brand/25 bg-brand/10 text-brand">
                         <GithubMark className="size-6" />
                     </div>
                     <div>
                         <Heading id="github-heading" className="text-xl font-semibold tracking-tight">
-                            {isProfile ? 'GitHub Activity' : 'GitHub'}
+                            {isProfile ? data.name ?? data.login : 'GitHub'}
                         </Heading>
                         <a
                             href={data.url}
@@ -85,7 +91,9 @@ export function GithubActivity({ view = 'overview', headingLevel = view === 'pro
                                 <AvatarFallback>{(data.name ?? data.login).slice(0, 1)}</AvatarFallback>
                             </Avatar>
                             <span>
-                                {data.name ?? data.login} <span className="text-muted-foreground">(@{data.login})</span>
+                                {isProfile ? `@${data.login}` : (
+                                    <>{data.name ?? data.login} <span className="text-muted-foreground">(@{data.login})</span></>
+                                )}
                             </span>
                             <span className="sr-only">View GitHub profile</span>
                             <ArrowUpRight className="size-4 shrink-0" aria-hidden="true" />
@@ -97,7 +105,7 @@ export function GithubActivity({ view = 'overview', headingLevel = view === 'pro
 
             {isProfile ? (
                 <>
-                    <div className="grid gap-4 sm:grid-cols-2">
+                    <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
                         <StatCard label="Repositories" value={data.publicRepos} icon={FolderGit2} />
                         {activity && <StatCard label="Contributions" value={activity.totalContributions} icon={GitCommitHorizontal} />}
                         <StatCard label="Total stars" value={data.totalStars} icon={Star} />
@@ -106,35 +114,58 @@ export function GithubActivity({ view = 'overview', headingLevel = view === 'pro
 
                     {activity ? (
                         <>
-                            <div className="space-y-4">
-                                <h3 className="text-xl font-semibold">Contribution activity</h3>
-                                <ContributionGraph weeks={activity.weeks} total={activity.totalContributions} />
-                                <dl className="grid grid-cols-2 gap-x-6 gap-y-4 pt-2 sm:grid-cols-3">
+                            <section aria-labelledby="contribution-heading" className="overflow-hidden rounded-2xl border border-border bg-card">
+                                <div className="space-y-5 p-4 sm:space-y-6 sm:p-6">
+                                    <div className="flex items-center justify-between gap-3">
+                                        <div className="flex items-center gap-3">
+                                            <CalendarDays className="size-5 shrink-0 text-brand" aria-hidden="true" />
+                                            <h3 id="contribution-heading" className="text-lg font-semibold tracking-tight sm:text-xl">
+                                                Contribution calendar
+                                            </h3>
+                                        </div>
+                                        <span className="shrink-0 rounded-full border border-border px-2.5 py-1 text-xs text-muted-foreground">
+                                            Last year
+                                        </span>
+                                    </div>
+                                    <ContributionGraph weeks={activity.weeks} total={activity.totalContributions} />
+                                </div>
+                                <dl className="grid grid-cols-2 gap-px border-t border-border bg-border sm:grid-cols-3 lg:grid-cols-6">
                                     {highlights.map((item) => (
-                                        <div key={item.label}>
-                                            <dt className="text-sm text-muted-foreground">{item.label}</dt>
-                                            <dd className="text-lg font-medium tabular-nums">{item.value}</dd>
+                                        <div key={item.label} className="min-w-0 bg-card px-4 py-3 sm:px-5">
+                                            <dt className="text-xs text-muted-foreground">{item.label}</dt>
+                                            <dd className="mt-1 text-base font-semibold tabular-nums">{item.value}</dd>
                                         </div>
                                     ))}
                                 </dl>
-                            </div>
+                            </section>
 
-                            <div className="space-y-4 border-t pt-8">
-                                <h3 className="text-xl font-semibold">Featured repositories</h3>
+                            <section aria-labelledby="pinned-heading" className="space-y-4">
+                                <div className="flex items-center gap-3">
+                                    <Pin className="size-5 shrink-0 text-brand" aria-hidden="true" />
+                                    <h3 id="pinned-heading" className="text-lg font-semibold tracking-tight sm:text-xl">
+                                        Pinned repositories
+                                    </h3>
+                                </div>
                                 {activity.pinned.length > 0 ? (
                                     <ul className="grid gap-4 sm:grid-cols-2">
-                                        {activity.pinned.map((repo) => (
-                                            <li key={repo.name}>
-                                                <RepoCard repo={repo} />
-                                            </li>
+                                        {activity.pinned.map((repo, index) => (
+                                            <motion.li
+                                                key={repo.url}
+                                                initial={reducedMotion ? false : { opacity: 0.68, y: 10 }}
+                                                whileInView={{ opacity: 1, y: 0 }}
+                                                viewport={{ once: true, amount: 0.3 }}
+                                                transition={{ duration: reducedMotion ? 0 : 0.42, delay: reducedMotion ? 0 : index * 0.075, ease: 'easeOut' }}
+                                            >
+                                                <RepoCard repo={repo} headingLevel={4} />
+                                            </motion.li>
                                         ))}
                                     </ul>
                                 ) : (
                                     <p className="rounded-2xl border border-dashed p-5 text-sm text-muted-foreground">
-                                        No featured repositories yet. Pin repositories on GitHub to show them here.
+                                        No repositories are pinned on GitHub yet.
                                     </p>
                                 )}
-                            </div>
+                            </section>
                         </>
                     ) : (
                         <p className="rounded-2xl border border-dashed p-5 text-sm text-muted-foreground">
@@ -149,28 +180,35 @@ export function GithubActivity({ view = 'overview', headingLevel = view === 'pro
                 </>
             ) : (
                 <>
-                    <div className="grid grid-cols-2 gap-3">
-                        <StatCard label="Public repositories" value={data.publicRepos} icon={FolderGit2} />
+                    <div className="grid grid-cols-2 gap-3 md:grid-cols-4 lg:grid-cols-2 xl:grid-cols-4">
+                        <StatCard label="Repositories" value={data.publicRepos} icon={FolderGit2} />
+                        {activity ? <StatCard label="Contributions" value={activity.totalContributions} icon={GitCommitHorizontal} /> : null}
+                        <StatCard label="Total stars" value={data.totalStars} icon={Star} />
                         <StatCard label="Followers" value={data.followers} icon={Users} />
                     </div>
 
                     {data.languages.length > 0 && (
                         <div className="space-y-4 border-t border-border pt-5">
                             <div>
-                                <LanguagesHeading className="text-base font-semibold">Top languages</LanguagesHeading>
+                                <LanguagesHeading className="flex items-center gap-2 text-base font-semibold tracking-tight">
+                                    <CodeXml className="size-4 shrink-0 text-brand" aria-hidden="true" />
+                                    Top languages
+                                </LanguagesHeading>
                                 <p className="mt-1 text-xs text-muted-foreground">Share of repositories by primary language</p>
                             </div>
                             <LanguageBar languages={data.languages} />
                         </div>
                     )}
 
-                    <Link
-                        href="/github"
-                        className="inline-flex items-center gap-1.5 rounded-sm text-sm font-semibold text-foreground underline decoration-border underline-offset-4 transition-colors hover:text-brand hover:decoration-brand focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
-                    >
-                        View GitHub activity details
-                        <ArrowUpRight className="size-4" aria-hidden="true" />
-                    </Link>
+                    <div className="mt-auto border-t border-border pt-3">
+                        <Link
+                            href="/github"
+                            className="inline-flex min-h-11 items-center gap-2 rounded-sm text-sm font-semibold text-foreground transition-colors hover:text-brand focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
+                        >
+                            View GitHub activity
+                            <ArrowUpRight className="size-4" aria-hidden="true" />
+                        </Link>
+                    </div>
                 </>
             )}
         </section>

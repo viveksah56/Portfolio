@@ -88,7 +88,7 @@ query ($login: String!) {
       contributionCalendar {
         totalContributions
         weeks {
-          contributionDays { date contributionCount color }
+          contributionDays { date contributionCount color contributionLevel }
         }
       }
     }

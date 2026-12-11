@@ -1,3 +1,5 @@
+import Link from 'next/link';
+import { ArrowLeft } from 'lucide-react';
 import * as motion from 'motion/react-client';
 import { siteConfig } from '@/content/site';
 import { GithubActivity } from '@/features/github';
@@ -15,16 +17,31 @@ export default function ProfileSection({ standalone = false }: { standalone?: bo
     const cardHeadingLevel = standalone ? 2 : 3;
 
     return (
-        <section id="profile" aria-labelledby="profile-heading" className="py-10 sm:py-14 lg:py-16">
+        <section id="profile" aria-labelledby="profile-heading" className={standalone ? 'pt-24 pb-24 sm:pt-32' : 'py-10 sm:py-14 lg:py-16'}>
             <div className="mx-auto w-full max-w-6xl px-5 sm:px-8">
-                <div className="mb-7 border-b border-border pb-5 sm:mb-9">
-                    <Heading id="profile-heading" className="type-headline text-foreground">
+                {standalone ? (
+                    <Link
+                        href="/"
+                        className="mb-6 inline-flex items-center gap-1.5 rounded-sm text-sm text-muted-foreground transition-colors hover:text-brand focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
+                    >
+                        <ArrowLeft className="size-4" aria-hidden="true" />
+                        Back to portfolio
+                    </Link>
+                ) : null}
+
+                <header className="mb-6 border-b border-border pb-6 sm:mb-8 sm:pb-8">
+                    <Heading
+                        id="profile-heading"
+                        className={standalone ? 'text-4xl font-semibold tracking-tight sm:text-5xl' : 'type-headline text-foreground'}
+                    >
                         {standalone ? siteConfig.name : 'Profile'}
                     </Heading>
-                    {standalone && <p className="mt-2 text-sm text-muted-foreground sm:text-base">{siteConfig.role}</p>}
-                </div>
+                    {standalone ? (
+                        <p className="mt-3 max-w-xl text-sm leading-relaxed text-muted-foreground sm:text-base">{siteConfig.role}</p>
+                    ) : null}
+                </header>
 
-                <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
+                <div className="grid gap-5 sm:gap-6 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
                     <motion.div {...entrance} className="min-w-0">
                         <GithubActivity headingLevel={cardHeadingLevel} />
                     </motion.div>

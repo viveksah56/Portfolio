@@ -29,33 +29,48 @@ function LanguageDot({ repo }: { repo: GithubRepo }) {
     );
 }
 
-export function RepoCard({ repo }: { repo: GithubRepo }) {
+export function RepoCard({ repo, headingLevel = 3 }: { repo: GithubRepo; headingLevel?: 3 | 4 }) {
+    const Heading = headingLevel === 4 ? 'h4' : 'h3';
+
     return (
         <a
             href={repo.url}
             target="_blank"
             rel="noreferrer"
-            className="block h-full rounded-2xl border p-5 transition-colors hover:bg-muted/40 focus-visible:ring-2 focus-visible:ring-ring"
+            className="group flex h-full flex-col rounded-2xl border border-border bg-card p-4 transition-colors hover:border-brand/50 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring sm:p-5"
         >
-            <div className="flex items-start justify-between gap-3">
-                <div className="flex min-w-0 items-center gap-3">
-                    <BookMarked className="size-4 shrink-0 text-muted-foreground" aria-hidden="true" />
-                    <h3 className="truncate text-lg font-medium">{repo.name}</h3>
+            <div className="flex items-start gap-3">
+                <span className="grid size-10 shrink-0 place-items-center rounded-xl border border-brand/20 bg-brand/10 text-brand">
+                    <BookMarked className="size-4" aria-hidden="true" />
+                </span>
+                <div className="min-w-0 flex-1 self-center">
+                    <Heading className="font-semibold tracking-tight break-words transition-colors group-hover:text-brand">
+                        {repo.name}
+                    </Heading>
                 </div>
-                <ArrowUpRight className="size-4 shrink-0 text-muted-foreground" aria-hidden="true" />
+                <ArrowUpRight
+                    className="mt-1 size-4 shrink-0 text-muted-foreground transition-colors group-hover:text-brand motion-safe:transition-[translate,color] motion-safe:group-hover:translate-x-0.5 motion-safe:group-hover:-translate-y-0.5"
+                    aria-hidden="true"
+                />
             </div>
-            {repo.description && <p className="mt-3 text-muted-foreground">{repo.description}</p>}
-            <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-muted-foreground">
-                <LanguageDot repo={repo} />
-                <span className="inline-flex items-center gap-1.5">
-                    <Star className="size-3.5" aria-hidden="true" />
-                    {repo.stargazerCount}
-                </span>
-                <span className="inline-flex items-center gap-1.5">
-                    <GitFork className="size-3.5" aria-hidden="true" />
-                    {repo.forkCount}
-                </span>
-                <span>Updated {formatRelativeTime(repo.pushedAt)}</span>
+            {repo.description ? (
+                <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{repo.description}</p>
+            ) : null}
+            <div className="mt-auto pt-4">
+                <div className="flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-border pt-3 text-xs text-muted-foreground">
+                    <LanguageDot repo={repo} />
+                    <span className="inline-flex items-center gap-1.5">
+                        <Star className="size-3.5" aria-hidden="true" />
+                        <span className="sr-only">Stars</span>
+                        {repo.stargazerCount}
+                    </span>
+                    <span className="inline-flex items-center gap-1.5">
+                        <GitFork className="size-3.5" aria-hidden="true" />
+                        <span className="sr-only">Forks</span>
+                        {repo.forkCount}
+                    </span>
+                    <span className="ml-auto">Updated {formatRelativeTime(repo.pushedAt)}</span>
+                </div>
             </div>
         </a>
     );

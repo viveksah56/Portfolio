@@ -25,7 +25,7 @@ export default function ProfilePage() {
     return (
         <>
             <Header />
-            <main id="main" tabIndex={-1} className="min-h-svh pt-16 text-foreground outline-none">
+            <main id="main" tabIndex={-1} className="min-h-svh bg-background text-foreground focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring">
                 <ProfileSection standalone />
             </main>
         </>
