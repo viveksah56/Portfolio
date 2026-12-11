@@ -14,6 +14,7 @@ import { SplashScreen } from '@/components/splash/splash-screen';
 
 type SplashContextValue = {
     replay: () => void;
+    isVisible: boolean;
 };
 
 type Mode = 'auto' | 'replay' | 'done';
@@ -53,8 +54,8 @@ export function SplashProvider({ children }: { children: ReactNode }) {
         setMode('replay');
     }, []);
 
-    const value = useMemo(() => ({ replay }), [replay]);
     const visible = mode === 'replay' || (mode === 'auto' && !reduced);
+    const value = useMemo(() => ({ replay, isVisible: visible }), [replay, visible]);
 
     return (
         <MotionConfig reducedMotion="user">

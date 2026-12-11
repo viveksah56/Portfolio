@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { useMemo, useState } from 'react';
 import { ArrowRight, ArrowUpRight } from 'lucide-react';
+import { motion } from 'motion/react';
 import { Badge } from '@/components/ui/badge';
 import type { PortfolioProject } from '@/content/projects';
 import { cn } from '@/lib/utils';
@@ -59,9 +60,12 @@ export default function ProjectsDirectory({ projects }: ProjectsDirectoryProps) 
 
             <div className="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
                 {filtered.map((project) => (
-                    <article
+                    <motion.article
                         key={project.slug}
-                        className="flex flex-col overflow-hidden rounded-3xl border border-border bg-card/70 shadow-[0_20px_50px_-24px_color-mix(in_oklab,var(--foreground)_30%,transparent)] backdrop-blur-md transition-[border-color,transform] duration-300 hover:-translate-y-0.5 hover:border-brand/40 motion-reduce:transition-none"
+                        layout="position"
+                        whileHover={{ y: -4 }}
+                        transition={{ type: 'spring', stiffness: 380, damping: 32 }}
+                        className="flex flex-col overflow-hidden rounded-3xl border border-border bg-card/70 shadow-[0_20px_50px_-24px_color-mix(in_oklab,var(--foreground)_30%,transparent)] backdrop-blur-md transition-colors duration-200 hover:border-brand/40 focus-within:border-brand/40 motion-reduce:transition-none"
                     >
                         <div className="flex items-center justify-between gap-3 border-b border-border/80 bg-foreground/3 px-5 py-3.5">
                             <span className="font-mono text-[11px] font-medium tracking-wider text-muted-foreground uppercase">
@@ -134,7 +138,7 @@ export default function ProjectsDirectory({ projects }: ProjectsDirectoryProps) 
                                 ) : null}
                             </div>
                         </div>
-                    </article>
+                    </motion.article>
                 ))}
             </div>
         </div>

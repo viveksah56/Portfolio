@@ -501,16 +501,6 @@
   background: var(--brand);
   transform-origin: left center;
   transform: rotate(-0.25deg);
-  animation: underline-draw 0.9s 0.3s cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-
-@keyframes underline-draw {
-  from {
-    transform: rotate(-0.25deg) scaleX(0);
-  }
-  to {
-    transform: rotate(-0.25deg) scaleX(1);
-  }
 }
 
 @media (max-width: 640px) {
@@ -575,10 +565,6 @@
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
-  }
-
-  .hero-underline {
-    animation: none;
   }
 
   .nav-link,

@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { ArrowUpRight } from 'lucide-react';
+import * as motion from 'motion/react-client';
 import ScrollReveal from '@/components/animation/scroll-reveal';
 import ProjectDetails from '@/components/projects/project-details';
 import ProjectVisual from '@/components/projects/project-visual';
@@ -61,7 +62,7 @@ export default function ProjectsSection() {
                 <ol className="mt-12 border-t border-border sm:mt-16">
                     {featuredProjects.map((project) => (
                         <li key={project.slug} className="border-b border-border py-10 sm:py-14 lg:py-16">
-                            <ScrollReveal y={32} amount={0.1}>
+                            <ScrollReveal y={18} duration={0.48} amount={0.1} once>
                                 <div className="flex items-center justify-between gap-4">
                                     <p className={cn(labelClass, 'flex items-center gap-4 sm:gap-6')}>
                                         <span>{project.index}</span>
@@ -73,9 +74,13 @@ export default function ProjectsSection() {
                                 </div>
 
                                 <div className="mt-6 grid gap-10 lg:mt-8 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:items-center lg:gap-x-16 xl:gap-x-24">
-                                    <div className={cn(project.visualPosition === 'right' && 'lg:order-2')}>
+                                    <motion.div
+                                        className={cn(project.visualPosition === 'right' && 'lg:order-2')}
+                                        whileHover={{ y: -4 }}
+                                        transition={{ type: 'spring', stiffness: 380, damping: 32 }}
+                                    >
                                         <ProjectVisual project={project} />
-                                    </div>
+                                    </motion.div>
                                     <ProjectDetails
                                         project={project}
                                         className={cn(project.visualPosition === 'right' && 'lg:order-1')}

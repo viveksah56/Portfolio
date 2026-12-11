@@ -2,6 +2,7 @@ import Link from 'next/link';
 import type { ReactNode } from 'react';
 import CountUp from '@/components/animation/count-up';
 import HeroActions from '@/components/hero/hero-actions';
+import HeroEntrance from '@/components/hero/hero-entrance';
 import HeroBackdrop from '@/components/hero-backdrop';
 import { Badge } from '@/components/ui/badge';
 import { siteConfig } from '@/content/site';
@@ -125,7 +126,7 @@ export default function HeroSections() {
         >
             <HeroBackdrop />
 
-            <div className="mx-auto flex w-full max-w-400 flex-1 flex-col px-5 sm:px-8 lg:px-[6%]">
+            <HeroEntrance className="mx-auto flex w-full max-w-400 flex-1 flex-col px-5 sm:px-8 lg:px-[6%]">
                 <div className="grid flex-1 items-center gap-12 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,0.8fr)] lg:gap-16">
                     <div className="flex min-w-0 flex-col">
                         <p className="font-mono text-xs tracking-[0.18em] text-muted-foreground uppercase sm:text-[13px]">
@@ -140,7 +141,7 @@ export default function HeroSections() {
                             Open to full-time Full Stack roles
                         </p>
 
-                        <h1 className="type-display mt-7 text-foreground sm:mt-9">
+                        <h1 data-hero-enter className="type-display mt-7 text-foreground sm:mt-9">
                             <span className="block">{siteConfig.name}{' — '}</span>
                             <span className="relative block text-brand">
                                 {siteConfig.role}
@@ -148,11 +149,13 @@ export default function HeroSections() {
                             </span>
                         </h1>
 
-                        <p className="type-subhead mt-7 max-w-[46ch] text-muted-foreground sm:mt-9 lg:max-w-[52ch]">
+                        <p data-hero-enter className="type-subhead mt-7 max-w-[46ch] text-muted-foreground sm:mt-9 lg:max-w-[52ch]">
                             {siteConfig.description}
                         </p>
 
-                        <HeroActions emailHref={emailHref} className="mt-8 sm:mt-10" />
+                        <div data-hero-enter className="mt-8 sm:mt-10">
+                            <HeroActions emailHref={emailHref} />
+                        </div>
 
                         <ul aria-label="Core stack" className="mt-5 flex flex-wrap gap-1.5">
                             {heroStack.map((item) => (
@@ -168,7 +171,7 @@ export default function HeroSections() {
                         </ul>
                     </div>
 
-                    <div className="hidden lg:block">
+                    <div data-hero-profile className="hidden lg:block">
                         <DeveloperCard />
                     </div>
                 </div>
@@ -203,7 +206,7 @@ export default function HeroSections() {
                         </span>
                     </Link>
                 </div>
-            </div>
+            </HeroEntrance>
         </section>
     );
 }
