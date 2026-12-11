@@ -63,7 +63,7 @@ export default function ContactInfoCard({
                                 </span>
                                 {item.label}
                             </dt>
-                            <dd className="min-w-0 truncate text-right text-sm font-medium text-foreground sm:text-[15px]">
+                            <dd className="min-w-0 text-right [overflow-wrap:anywhere] sm:truncate text-sm font-medium text-foreground sm:text-[15px]">
                                 {item.isEmail ? (
                                     <a
                                         href={emailHref}

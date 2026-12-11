@@ -2,6 +2,7 @@
 
 import { motion, useReducedMotion } from 'motion/react';
 import type { ReactNode } from 'react';
+import { cn } from '@/lib/utils';
 
 type ScrollRevealProps = {
     children: ReactNode;
@@ -30,8 +31,8 @@ export function ScrollReveal({
 
     return (
         <motion.div
-            className={className}
-            initial={{ opacity: 0, y: reduce ? 0 : y, x: reduce ? 0 : x, scale: reduce ? 1 : scale }}
+            className={cn('motion-reduce:opacity-100! motion-reduce:transform-none!', className)}
+            initial={reduce ? false : { opacity: 0, y, x, scale }}
             whileInView={{ opacity: 1, y: 0, x: 0, scale: 1 }}
             viewport={{ once, amount, margin: '0px 0px -4% 0px' }}
             transition={{

@@ -2,7 +2,6 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ArrowLeft } from 'lucide-react';
 import CountUp from '@/components/animation/count-up';
-import ScrollReveal from '@/components/animation/scroll-reveal';
 import Header from '@/components/Header';
 import JsonLd from '@/components/json-ld';
 import ProjectsDirectory from '@/components/projects/projects-directory';
@@ -83,11 +82,11 @@ export default function ProjectsPage() {
     return (
         <>
             <Header />
-            <main id="main" tabIndex={-1} className="min-h-svh bg-background text-foreground outline-none">
-                <div className="mx-auto w-full max-w-400 px-5 pt-28 pb-20 sm:px-8 sm:pt-36 lg:px-[6%]">
+            <main id="main" tabIndex={-1} className="min-h-svh bg-background text-foreground focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring">
+                <div className="mx-auto w-full max-w-400 px-5 pt-24 pb-20 sm:px-8 sm:pt-36 lg:px-[6%]">
                     <Link
                         href="/"
-                        className="mb-8 inline-flex items-center gap-1.5 rounded-sm text-sm text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
+                        className="mb-6 inline-flex min-h-11 items-center gap-1.5 sm:mb-8 rounded-sm text-sm text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
                     >
                         <ArrowLeft className="size-4" aria-hidden="true" />
                         Back to portfolio
@@ -104,13 +103,13 @@ export default function ProjectsPage() {
                         Projects &amp; <span className="text-brand">Case Studies</span>
                     </h1>
 
-                    <p className="type-subhead mt-5 max-w-[54ch] text-muted-foreground">
+                    <p className="type-subhead mt-4 max-w-[54ch] text-muted-foreground max-sm:text-base max-sm:leading-relaxed sm:mt-5">
                         {pageDescription}
                     </p>
 
-                    <ScrollReveal className="mt-10 sm:mt-12" y={24} delay={100}>
+                    <div className="mt-7 sm:mt-12">
                         <ProjectsDirectory projects={caseStudies} />
-                    </ScrollReveal>
+                    </div>
                 </div>
                 <JsonLd data={jsonLd} />
             </main>

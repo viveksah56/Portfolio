@@ -1,9 +1,9 @@
 'use client';
 
 import Link from 'next/link';
-import { useMemo, useState } from 'react';
+import { useMemo, useState, useSyncExternalStore } from 'react';
 import { ArrowRight, ArrowUpRight } from 'lucide-react';
-import { motion } from 'motion/react';
+import { motion, useReducedMotion } from 'motion/react';
 import { Badge } from '@/components/ui/badge';
 import type { PortfolioProject } from '@/content/projects';
 import { cn } from '@/lib/utils';
@@ -13,9 +13,27 @@ type ProjectsDirectoryProps = {
 };
 
 const MAX_BADGES = 5;
+const GRID_MEDIA_QUERY = '(min-width: 768px)';
+
+function subscribeToGrid(callback: () => void) {
+    const media = window.matchMedia(GRID_MEDIA_QUERY);
+    media.addEventListener('change', callback);
+    return () => media.removeEventListener('change', callback);
+}
+
+function isMultiColumnGrid() {
+    return window.matchMedia(GRID_MEDIA_QUERY).matches;
+}
+
+function isMultiColumnOnServer() {
+    return false;
+}
 
 export default function ProjectsDirectory({ projects }: ProjectsDirectoryProps) {
     const [selectedCategory, setSelectedCategory] = useState<string>('All');
+    const reduceMotion = useReducedMotion();
+    const multiColumn = useSyncExternalStore(subscribeToGrid, isMultiColumnGrid, isMultiColumnOnServer);
+    const animateFilter = !multiColumn && !reduceMotion;
 
     const categories = useMemo(
         () => ['All', ...Array.from(new Set(projects.map((project) => project.category)))],
@@ -46,7 +64,7 @@ export default function ProjectsDirectory({ projects }: ProjectsDirectoryProps) 
                             onClick={() => setSelectedCategory(category)}
                             aria-pressed={active}
                             className={cn(
-                                'inline-flex h-10 items-center rounded-full px-4 text-xs font-medium tracking-[-0.01em] transition-colors outline-none focus-visible:ring-2 focus-visible:ring-ring sm:text-[13px]',
+                                'inline-flex min-h-11 items-center rounded-full px-3 text-xs sm:px-4 font-medium tracking-[-0.01em] transition-colors outline-none focus-visible:ring-2 focus-visible:ring-ring sm:text-[13px]',
                                 active
                                     ? 'bg-primary text-primary-foreground shadow-sm'
                                     : 'border border-border bg-card/60 text-muted-foreground hover:border-brand/50 hover:text-foreground',
@@ -58,12 +76,18 @@ export default function ProjectsDirectory({ projects }: ProjectsDirectoryProps) 
                 })}
             </div>
 
-            <div className="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+            <motion.div
+                key={animateFilter ? selectedCategory : undefined}
+                initial={animateFilter && selectedCategory !== 'All' ? { opacity: 0.85 } : false}
+                animate={{ opacity: 1 }}
+                transition={{ duration: 0.18 }}
+                className="mt-6 grid gap-5 md:mt-8 md:grid-cols-2 md:gap-6 lg:grid-cols-3"
+            >
                 {filtered.map((project) => (
                     <motion.article
                         key={project.slug}
-                        layout="position"
-                        whileHover={{ y: -4 }}
+                        layout={multiColumn && !reduceMotion ? 'position' : false}
+                        whileHover={reduceMotion ? undefined : { y: -4 }}
                         transition={{ type: 'spring', stiffness: 380, damping: 32 }}
                         className="flex flex-col overflow-hidden rounded-3xl border border-border bg-card/70 shadow-[0_20px_50px_-24px_color-mix(in_oklab,var(--foreground)_30%,transparent)] backdrop-blur-md transition-colors duration-200 hover:border-brand/40 focus-within:border-brand/40 motion-reduce:transition-none"
                     >
@@ -108,39 +132,41 @@ export default function ProjectsDirectory({ projects }: ProjectsDirectoryProps) 
                                 ))}
                             </ul>
 
-                            <div className="mt-auto flex flex-wrap items-center justify-between gap-3 border-t border-border/70 pt-4 mt-6">
-                                <Link
-                                    href={`/projects/${project.slug}`}
-                                    aria-label={`Read the ${project.name} case study`}
-                                    className="group inline-flex items-center gap-1.5 rounded-sm text-sm font-semibold text-foreground transition-colors hover:text-brand focus-visible:text-brand focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
-                                >
-                                    Read case study
-                                    <ArrowRight
-                                        className="size-3.5 transition-transform duration-200 group-hover:translate-x-0.5 motion-reduce:transition-none"
-                                        aria-hidden="true"
-                                    />
-                                </Link>
-
-                                {project.url ? (
-                                    <a
-                                        href={project.url}
-                                        target="_blank"
-                                        rel="noopener noreferrer"
-                                        aria-label={`Visit ${project.name} (opens in a new tab)`}
-                                        className="group inline-flex items-center gap-1 rounded-sm text-xs font-medium text-muted-foreground transition-colors hover:text-brand focus-visible:text-brand focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
+                            <div className="mt-auto pt-5">
+                                <div className="flex flex-wrap items-center justify-between gap-x-3 border-t border-border/70 pt-1 sm:pt-2">
+                                    <Link
+                                        href={`/projects/${project.slug}`}
+                                        aria-label={`Read the ${project.name} case study`}
+                                        className="group inline-flex min-h-11 items-center gap-1.5 rounded-sm text-sm font-semibold text-foreground transition-colors hover:text-brand focus-visible:text-brand focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
                                     >
-                                        Visit site
-                                        <ArrowUpRight
-                                            className="size-3.5 transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 motion-reduce:transition-none"
+                                        Read case study
+                                        <ArrowRight
+                                            className="size-3.5 transition-transform duration-200 group-hover:translate-x-0.5 motion-reduce:transition-none"
                                             aria-hidden="true"
                                         />
-                                    </a>
-                                ) : null}
+                                    </Link>
+
+                                    {project.url ? (
+                                        <a
+                                            href={project.url}
+                                            target="_blank"
+                                            rel="noopener noreferrer"
+                                            aria-label={`Visit ${project.name} (opens in a new tab)`}
+                                            className="group inline-flex min-h-11 items-center gap-1 rounded-sm text-sm font-medium text-muted-foreground transition-colors hover:text-brand focus-visible:text-brand focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
+                                        >
+                                            Visit site
+                                            <ArrowUpRight
+                                                className="size-3.5 transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 motion-reduce:transition-none"
+                                                aria-hidden="true"
+                                            />
+                                        </a>
+                                    ) : null}
+                                </div>
                             </div>
                         </div>
                     </motion.article>
                 ))}
-            </div>
+            </motion.div>
         </div>
     );
 }

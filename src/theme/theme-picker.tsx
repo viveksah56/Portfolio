@@ -34,7 +34,7 @@ function ThemePicker({ theme, setTheme }: ThemePickerProps) {
                             aria-pressed={isActive}
                             data-active={isActive}
                             style={optionStyles[index]}
-                            className="h-8 shrink-0 touch-manipulation rounded-full px-3 text-xs font-medium text-muted-foreground transition-colors -outline-offset-2 hover:text-foreground focus-visible:outline-2 focus-visible:outline-ring data-[active=true]:bg-(--pill) data-[active=true]:text-(--pill-fg) sm:h-9 sm:px-3.5 sm:text-[13px]"
+                            className="h-8 shrink-0 touch-manipulation rounded-full px-2 text-xs min-[360px]:px-3 font-medium text-muted-foreground transition-colors -outline-offset-2 hover:text-foreground focus-visible:outline-2 focus-visible:outline-ring data-[active=true]:bg-(--pill) data-[active=true]:text-(--pill-fg) sm:h-9 sm:px-3.5 sm:text-[13px]"
                         >
                             {option.label}
                         </button>

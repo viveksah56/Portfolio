@@ -122,7 +122,7 @@ export default function HeroSections() {
         <section
             id="home"
             aria-label="Introduction"
-            className="relative isolate flex min-h-svh flex-col overflow-hidden pt-28 pb-20 sm:pt-36 sm:pb-24 lg:pt-40"
+            className="relative isolate flex min-h-svh flex-col overflow-hidden pt-[4.5rem] pb-16 sm:pt-36 sm:pb-24 lg:pt-40"
         >
             <HeroBackdrop />
 
@@ -133,7 +133,7 @@ export default function HeroSections() {
                             {siteConfig.location}
                         </p>
 
-                        <p className="mt-5 inline-flex w-fit items-center gap-2 rounded-full bg-brand/10 px-3.5 py-1.5 text-[13px] font-medium text-brand ring-1 ring-brand/25">
+                        <p className="mt-4 inline-flex w-fit items-center gap-2 rounded-full bg-brand/10 px-3.5 py-1.5 text-[13px] font-medium text-brand ring-1 ring-brand/25 sm:mt-5">
                             <span aria-hidden className="relative flex size-2">
                                 <span className="absolute inline-flex size-full animate-ping rounded-full bg-brand opacity-60 motion-reduce:animate-none" />
                                 <span className="relative inline-flex size-2 rounded-full bg-brand" />
@@ -141,7 +141,7 @@ export default function HeroSections() {
                             Open to full-time Full Stack roles
                         </p>
 
-                        <h1 data-hero-enter className="type-display mt-7 text-foreground sm:mt-9">
+                        <h1 data-hero-enter className="type-display mt-4 text-foreground max-sm:text-[clamp(1.75rem,8vw,2.125rem)] max-sm:[text-wrap:wrap] sm:mt-9">
                             <span className="block">{siteConfig.name}{' — '}</span>
                             <span className="relative block text-brand">
                                 {siteConfig.role}
@@ -149,11 +149,11 @@ export default function HeroSections() {
                             </span>
                         </h1>
 
-                        <p data-hero-enter className="type-subhead mt-7 max-w-[46ch] text-muted-foreground sm:mt-9 lg:max-w-[52ch]">
+                        <p data-hero-enter className="type-subhead mt-4 max-w-[46ch] text-muted-foreground max-sm:text-base max-sm:leading-snug sm:mt-9 lg:max-w-[52ch]">
                             {siteConfig.description}
                         </p>
 
-                        <div data-hero-enter className="mt-8 sm:mt-10">
+                        <div data-hero-enter className="mt-4 sm:mt-10">
                             <HeroActions emailHref={emailHref} />
                         </div>
 
@@ -176,7 +176,7 @@ export default function HeroSections() {
                     </div>
                 </div>
 
-                <dl className="mt-12 grid grid-cols-1 gap-x-4 gap-y-6 min-[400px]:grid-cols-3 sm:mt-14 sm:gap-x-8">
+                <dl className="mt-9 grid grid-cols-3 gap-x-3 sm:mt-14 sm:gap-x-8">
                     {heroStats.map((stat, index) => {
                         const parsed = parseStat(stat.value);
                         return (
@@ -184,10 +184,10 @@ export default function HeroSections() {
                                 key={stat.label}
                                 className="flex flex-col gap-2 before:mb-2 before:block before:h-0.5 before:w-6 before:rounded-full before:bg-brand before:content-['']"
                             >
-                                <dt className="order-2 text-[13px] leading-snug text-muted-foreground sm:text-sm">
+                                <dt className="order-2 text-xs leading-snug text-muted-foreground sm:text-sm">
                                     {stat.label}
                                 </dt>
-                                <dd className="order-1 font-heading text-3xl leading-none text-foreground tabular-nums min-[400px]:text-4xl sm:text-5xl">
+                                <dd className="order-1 font-heading text-2xl leading-none text-foreground tabular-nums min-[400px]:text-4xl sm:text-5xl">
                                     <CountUp value={parsed.value} suffix={parsed.suffix} delay={index * 120} />
                                 </dd>
                             </div>
@@ -195,7 +195,7 @@ export default function HeroSections() {
                     })}
                 </dl>
 
-                <div className="mt-auto pt-12 sm:pt-14">
+                <div className="mt-auto pt-9 sm:pt-14">
                     <Link
                         href="#story"
                         className="type-caption group flex w-fit items-center gap-4 rounded-sm font-semibold tracking-[0.2em] text-muted-foreground uppercase transition-colors hover:text-foreground focus-visible:text-foreground focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"

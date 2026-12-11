@@ -31,7 +31,7 @@ export default function ContactSection() {
                         </p>
                     </ScrollReveal>
 
-                    <div className="mt-8 grid items-end gap-10 sm:mt-12 lg:grid-cols-12 lg:gap-x-12">
+                    <div className="mt-8 grid grid-cols-1 items-end gap-10 sm:mt-12 lg:grid-cols-12 lg:gap-x-12">
                         <div className="lg:col-span-7">
                             <ScrollReveal y={24} delay={80}>
                                 <p className="inline-flex items-center gap-2 rounded-full border border-brand/25 bg-brand/10 px-3.5 py-1 text-xs font-medium text-brand">
@@ -83,7 +83,7 @@ export default function ContactSection() {
                 </div>
             </section>
 
-            <footer className="mx-auto mt-16 w-full max-w-400 px-5 pb-8 sm:mt-24 sm:px-8 sm:pb-10 lg:px-[6%]">
+            <footer className="mx-auto mt-16 w-full max-w-400 px-5 pb-16 sm:mt-24 sm:px-8 sm:pb-16 lg:px-[6%]">
                 <div className="flex flex-col gap-2 border-t border-border pt-6 text-[13px] tracking-[-0.01em] text-muted-foreground sm:flex-row sm:items-center sm:justify-between sm:text-sm">
                     <p>
                         © <CurrentYear fallback={copyrightYear} /> {siteConfig.name}. All rights reserved.
