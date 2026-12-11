@@ -1,13 +1,9 @@
 import type { Metadata, Viewport } from 'next';
 import type { ReactNode } from 'react';
-import { Analytics } from '@vercel/analytics/next';
-import { SpeedInsights } from '@vercel/speed-insights/next';
-import { GoogleAnalytics, GoogleTagManager } from '@next/third-parties/google';
 import JsonLd from '@/components/json-ld';
 import ScrollProgress from '@/components/animation/scroll-progress';
-import { SplashProvider } from '@/components/splash/splash-provider';
-import ThemeDock from '@/components/theme/theme-dock';
-import { ThemeProvider } from '@/components/theme/theme-provider';
+import { RootProviders } from '@/providers/root-providers';
+
 import { siteConfig } from '@/content/site';
 import { fontVariables } from '@/lib/fonts';
 import { seoData } from '@/lib/seo';
@@ -16,12 +12,9 @@ import { structuredData } from '@/lib/structured-data';
 import { DEFAULT_THEME, THEME_COLORS, themeInitScript } from '@/lib/themes';
 import './globals.css';
 import '@/styles/splash.css';
+import ThemeDock from '@/theme/theme-dock';
 
 const { siteUrl, title, description, locale, socialCard } = seoData;
-const GA_ID = process.env.NEXT_PUBLIC_GA_ID;
-const GTM_ID = process.env.NEXT_PUBLIC_GTM_ID;
-const gaId = GA_ID && /^G-[A-Z0-9]+$/.test(GA_ID) ? GA_ID : null;
-const gtmId = GTM_ID && /^GTM-[A-Z0-9]+$/.test(GTM_ID) ? GTM_ID : null;
 
 export const metadata: Metadata = {
     metadataBase: new URL(siteUrl),
@@ -113,17 +106,11 @@ export default function RootLayout({ children }: Readonly<{ children: ReactNode 
                 >
                     Skip to content
                 </a>
-                <ThemeProvider>
-                    <SplashProvider>
-                        <ScrollProgress />
-                        {children}
-                        <ThemeDock />
-                    </SplashProvider>
-                </ThemeProvider>
-                {gaId && <GoogleAnalytics gaId={gaId} />}
-                {gtmId && <GoogleTagManager gtmId={gtmId} />}
-                <Analytics />
-                <SpeedInsights />
+                <RootProviders>
+                    <ScrollProgress />
+                    {children}
+                    <ThemeDock />
+                </RootProviders>
             </body>
         </html>
     );

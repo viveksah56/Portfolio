@@ -1,6 +1,7 @@
+import { linkedinProfile } from '@/features/linkedIn/config/linkedin-profile';
+
 export const EMAIL = 'sahbibek55@gmail.com';
 export const GITHUB = 'https://github.com/viveksah56';
-export const LINKEDIN = 'https://www.linkedin.com/in/bibeksah/';
 export const CV_REQUEST = `mailto:${EMAIL}?subject=Request%20for%20your%20CV`;
 export const PHONE = '+977 9804733759';
 
@@ -17,6 +18,7 @@ export const navLinks = [
     { label: 'Story', href: '/#story' },
     { label: 'Experience', href: '/#experience' },
     { label: 'Work', href: '/#work' },
+    { label: 'Profile', href: '/profile' },
     { label: 'Contact', href: '/#contact' },
 ] as const;
 
@@ -49,6 +51,6 @@ export const contactData = {
     ],
     socials: [
         { label: 'GitHub', href: GITHUB },
-        { label: 'LinkedIn', href: LINKEDIN },
+        { label: 'LinkedIn', href: linkedinProfile.url },
     ],
 } as const;

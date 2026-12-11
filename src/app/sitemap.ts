@@ -18,6 +18,18 @@ export default function sitemap(): MetadataRoute.Sitemap {
             priority: 0.85,
             images: [`${seoData.siteUrl}${seoData.socialCard.url}`],
         },
+        {
+            url: `${seoData.siteUrl}/profile`,
+            lastModified: seoData.lastUpdated,
+            changeFrequency: 'monthly',
+            priority: 0.7,
+        },
+        {
+            url: `${seoData.siteUrl}/github`,
+            lastModified: seoData.lastUpdated,
+            changeFrequency: 'weekly',
+            priority: 0.65,
+        },
         ...caseStudies.map((study) => ({
             url: `${seoData.siteUrl}/projects/${study.slug}`,
             lastModified: seoData.lastUpdated,
