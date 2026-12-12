@@ -22,7 +22,7 @@ export default function ProfileSection({ standalone = false }: { standalone?: bo
                 {standalone ? (
                     <Link
                         href="/"
-                        className="mb-6 inline-flex items-center gap-1.5 rounded-sm text-sm text-muted-foreground transition-colors hover:text-brand focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
+                        className="mb-2 inline-flex min-h-11 items-center gap-1.5 sm:mb-6 sm:min-h-0 rounded-sm text-sm text-muted-foreground transition-colors hover:text-brand focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
                     >
                         <ArrowLeft className="size-4" aria-hidden="true" />
                         Back to portfolio
@@ -42,10 +42,10 @@ export default function ProfileSection({ standalone = false }: { standalone?: bo
                 </header>
 
                 <div className="grid gap-5 sm:gap-6 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
-                    <motion.div {...entrance} className="min-w-0">
+                    <motion.div {...entrance} className="min-w-0 motion-reduce:opacity-100! motion-reduce:transform-none!">
                         <GithubActivity headingLevel={cardHeadingLevel} />
                     </motion.div>
-                    <motion.div {...entrance} transition={{ ...entrance.transition, delay: 0.08 }} className="min-w-0">
+                    <motion.div {...entrance} transition={{ ...entrance.transition, delay: 0.08 }} className="min-w-0 motion-reduce:opacity-100! motion-reduce:transform-none!">
                         <LinkedInProfileCard headingLevel={cardHeadingLevel} />
                     </motion.div>
                 </div>

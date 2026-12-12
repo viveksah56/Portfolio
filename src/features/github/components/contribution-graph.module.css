@@ -24,6 +24,12 @@
     .calendar[data-revealed='true'] .week {
         animation: reveal-week 360ms cubic-bezier(0.22, 1, 0.36, 1) var(--week-delay) both;
     }
+
+    @media (width < 768px) {
+        .calendar[data-revealed='true'] .week {
+            animation-delay: var(--recent-week-delay);
+        }
+    }
 }
 
 @keyframes reveal-week {

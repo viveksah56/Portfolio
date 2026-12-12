@@ -50,7 +50,7 @@ export default function GithubPage() {
                 <div className="mx-auto w-full max-w-6xl px-5 pt-24 pb-24 sm:px-8 sm:pt-32">
                     <Link
                         href="/profile"
-                        className="mb-6 inline-flex items-center gap-1.5 rounded-sm text-sm text-muted-foreground transition-colors hover:text-brand focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
+                        className="mb-2 inline-flex min-h-11 items-center gap-1.5 sm:mb-6 sm:min-h-0 rounded-sm text-sm text-muted-foreground transition-colors hover:text-brand focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
                     >
                         <ArrowLeft className="size-4" aria-hidden="true" />
                         Back to profile

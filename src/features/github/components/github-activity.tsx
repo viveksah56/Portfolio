@@ -84,7 +84,7 @@ export function GithubActivity({ view = 'overview', headingLevel = view === 'pro
                             href={data.url}
                             target="_blank"
                             rel="noreferrer"
-                            className="mt-1 inline-flex items-center gap-2 rounded-sm text-sm text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
+                            className="mt-1 inline-flex min-h-11 items-center gap-2 rounded-sm text-sm text-muted-foreground sm:min-h-0 transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
                         >
                             <Avatar size="sm">
                                 <AvatarImage src={data.avatarUrl} alt="" />
