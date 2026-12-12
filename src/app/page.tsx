@@ -1,3 +1,5 @@
+import { Suspense } from 'react';
+import FeaturedGitHubProjects from '@/features/github/components/featured-github-projects';
 import Header from '@/components/Header';
 import HeroSections from '@/components/sections/hero-sections';
 import StorySection from '@/components/sections/story-section';
@@ -16,6 +18,9 @@ export default function Home() {
                 <StorySection />
                 <ExperienceSection />
                 <ProjectsSection />
+                <Suspense fallback={null}>
+                    <FeaturedGitHubProjects />
+                </Suspense>
                 <WorkSection />
                 <ProfileSection />
                 <ContactSection />
