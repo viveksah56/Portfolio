@@ -2,20 +2,24 @@ import type { CSSProperties } from 'react';
 import styles from './typewriter-effect.module.css';
 
 export function TypewriterEffect({ text }: { text: string }) {
-    const characters = Array.from(text);
-
     return (
-        <span className={styles.typewriter}>
+        <span>
             <span className="sr-only">{text}</span>
             <span aria-hidden="true">
-                {characters.map((character, index) => (
-                    <span
-                        key={index}
-                        className={styles.character}
-                        style={{ '--character-delay': `${140 + index * 58}ms` } as CSSProperties}
-                    >
-                        {character}
-                    </span>
+                {Array.from(text.matchAll(/\S+|\s+/gu), ({ 0: part, index }) => (
+                    part.trim() ? (
+                        <span key={index} className={styles.word}>
+                            {Array.from(part, (character, offset) => (
+                                <span
+                                    key={offset}
+                                    className={styles.character}
+                                    style={{ '--character-delay': `${100 + (index + offset) * 28}ms` } as CSSProperties}
+                                >
+                                    {character}
+                                </span>
+                            ))}
+                        </span>
+                    ) : part
                 ))}
             </span>
         </span>

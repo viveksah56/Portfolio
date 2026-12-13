@@ -35,7 +35,7 @@ export default function ServicesSection() {
             <div className="mx-auto grid w-full max-w-6xl gap-6 px-5 sm:gap-8 sm:px-8 xl:grid-cols-[minmax(0,1fr)_minmax(0,3fr)] xl:grid-rows-[auto_1fr] xl:items-start xl:gap-x-10 xl:gap-y-5">
                 <ScrollReveal className="border-b border-border pb-5 xl:border-b-0 xl:pb-0" y={12} duration={0.4}>
                     <h2 id="services-heading" className="type-headline text-balance text-foreground">
-                        What I Provide
+                        Software Development Services
                     </h2>
                 </ScrollReveal>
 
