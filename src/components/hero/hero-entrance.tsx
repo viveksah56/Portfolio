@@ -23,10 +23,7 @@ export default function HeroEntrance({ children, className }: { children: ReactN
                 })
                 .fromTo('[data-hero-profile]', { y: 20, opacity: 0.55 }, {
                     y: 0, opacity: 1, duration: 0.65, clearProps: 'opacity,transform',
-                }, 0.13)
-                .fromTo('.hero-underline', { scaleX: 0 }, {
-                    scaleX: 1, duration: 0.58, clearProps: 'transform',
-                }, 0.2);
+                }, 0.13);
         }, root);
 
         return () => media.revert();

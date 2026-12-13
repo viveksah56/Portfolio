@@ -11,9 +11,11 @@ const typingIntervalMs = 65;
 export function TypewriterEffectSmooth({
     words,
     className,
+    initialDelayMs = 80,
 }: {
     words: readonly Word[];
     className?: string;
+    initialDelayMs?: number;
 }) {
     const ref = useRef<HTMLSpanElement>(null);
     const inView = useInView(ref, { once: true, amount: 0.3, margin: '0px 0px -32px 0px' });
@@ -30,7 +32,7 @@ export function TypewriterEffectSmooth({
                             key={groupOffset + index}
                             className={wordClassName ? `${styles.word} ${wordClassName}` : styles.word}
                             style={{
-                                '--word-delay': `${80 + (groupOffset + index) * typingIntervalMs}ms`,
+                                '--word-delay': `${initialDelayMs + (groupOffset + index) * typingIntervalMs}ms`,
                                 '--word-duration': `${part.length * typingIntervalMs}ms`,
                             } as CSSProperties}
                         >
@@ -45,6 +47,10 @@ export function TypewriterEffectSmooth({
     );
 }
 
-export function TypewriterEffect({ text, className }: { text: string; className?: string }) {
-    return <TypewriterEffectSmooth words={[{ text }]} className={className} />;
+export function TypewriterEffect({ text, ...options }: {
+    text: string;
+    className?: string;
+    initialDelayMs?: number;
+}) {
+    return <TypewriterEffectSmooth words={[{ text }]} {...options} />;
 }

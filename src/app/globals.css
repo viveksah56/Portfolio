@@ -490,19 +490,6 @@
   background: radial-gradient(circle, color-mix(in oklab, var(--brand) 85%, transparent) 0%, transparent 65%);
 }
 
-.hero-underline {
-  position: absolute;
-  left: 0.5%;
-  right: 0;
-  bottom: -0.12em;
-  height: 0.045em;
-  min-height: 3px;
-  border-radius: 9999px;
-  background: var(--brand);
-  transform-origin: left center;
-  transform: rotate(-0.25deg);
-}
-
 @media (max-width: 640px) {
   body {
     font-size: 16px;
