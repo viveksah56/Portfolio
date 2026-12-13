@@ -1,9 +1,9 @@
 import { educationData } from '@/content/experience';
-import { workTimelineProjects } from '@/content/projects';
+import { selectedExperienceProjects } from '@/content/projects';
 import { contactData, siteConfig } from '@/content/site';
 import { seoData } from '@/lib/seo';
 
-const { siteUrl, title, description, socialCard, knowsAbout } = seoData;
+const { siteUrl, description, knowsAbout } = seoData;
 
 const sameAs = contactData.socials.map((social) => social.href);
 
@@ -14,20 +14,12 @@ const alumniOf = educationData
         name: item.institution,
     }));
 
-const projectItems = workTimelineProjects
-    .filter((project): project is typeof project & { url: string } => 'url' in project && Boolean(project.url))
-    .map((project, index) => ({
-        '@type': 'ListItem',
-        position: index + 1,
-        item: {
-            '@type': 'CreativeWork',
-            name: project.name,
-            description: project.description,
-            url: project.url,
-            creator: { '@id': `${siteUrl}/#person` },
-            keywords: project.technologies.join(', '),
-        },
-    }));
+const projectItems = selectedExperienceProjects.map((project, index) => ({
+    '@type': 'ListItem',
+    position: index + 1,
+    name: project.name,
+    url: `${siteUrl}/projects/${project.slug}`,
+}));
 
 export const structuredData = {
     '@context': 'https://schema.org',
@@ -37,7 +29,6 @@ export const structuredData = {
             '@id': `${siteUrl}/#person`,
             name: siteConfig.name,
             url: siteUrl,
-            image: `${siteUrl}${socialCard.url}`,
             jobTitle: siteConfig.role,
             description,
             email: `mailto:${siteConfig.email}`,
@@ -61,22 +52,25 @@ export const structuredData = {
             inLanguage: 'en',
             publisher: { '@id': `${siteUrl}/#person` },
         },
+    ],
+};
+
+export const homeStructuredData = {
+    '@context': 'https://schema.org',
+    '@graph': [
         {
-            '@type': 'ProfilePage',
+            '@type': 'WebPage',
             '@id': `${siteUrl}/#webpage`,
             url: siteUrl,
-            name: title,
+            name: seoData.title,
             description,
             inLanguage: 'en',
             isPartOf: { '@id': `${siteUrl}/#website` },
             about: { '@id': `${siteUrl}/#person` },
-            mainEntity: { '@id': `${siteUrl}/#person` },
-            dateModified: seoData.lastUpdated,
-            primaryImageOfPage: { '@type': 'ImageObject', url: `${siteUrl}${socialCard.url}` },
         },
         {
             '@type': 'ItemList',
-            '@id': `${siteUrl}/#projects`,
+            '@id': `${siteUrl}/#experience-projects-heading`,
             name: `Projects by ${siteConfig.name}`,
             itemListElement: projectItems,
         },

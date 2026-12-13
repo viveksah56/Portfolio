@@ -1,0 +1,19 @@
+.typewriter {
+    white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    :global(html[data-splash='seen']) .character {
+        animation: appear 1ms step-end var(--character-delay) both;
+    }
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}

@@ -27,7 +27,6 @@ export const seoData = {
         'Portfolio',
     ],
     locale: 'en_US',
-    lastUpdated: '2026-12-05',
     socialCard: {
         url: '/social-card.png',
         width: 1200,

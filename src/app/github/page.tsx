@@ -56,7 +56,7 @@ export default function GithubPage() {
                         Back to profile
                     </Link>
 
-                    <header className="border-b border-border pb-6 sm:pb-8">
+                    <header className="page-intro border-b border-border pb-6 sm:pb-8">
                         <h1 className="text-4xl font-semibold tracking-tight sm:text-5xl">GitHub activity</h1>
                         <p className="mt-3 max-w-xl text-sm leading-relaxed text-muted-foreground sm:text-base">
                             A year of contributions, repository activity, and pinned projects.

@@ -1,17 +1,14 @@
 import EducationGrid from '@/components/experience/education-grid';
 import ExperienceCard from '@/components/experience/experience-card';
-import ProjectTimeline from '@/components/projects/project-timeline';
+import ExperienceProjectGrid from '@/components/projects/experience-project-grid';
 import ScrollReveal from '@/components/animation/scroll-reveal';
 import { educationData, experienceData } from '@/content/experience';
-import { workTimelineProjects } from '@/content/projects';
-
-const LEAD_PROJECTS = 5;
+import { selectedExperienceProjects } from '@/content/projects';
 
 const groupHeadingClass = 'type-eyebrow font-semibold tracking-[-0.016em] text-brand';
 
 export default function ExperienceSection() {
     const { section, title, subtitle, headline, experience } = experienceData;
-    const leadProjects = workTimelineProjects.slice(0, LEAD_PROJECTS);
 
     return (
         <section
@@ -57,12 +54,10 @@ export default function ExperienceSection() {
 
                 <div className="mt-16 sm:mt-24">
                     <ScrollReveal y={16} duration={0.7}>
-                        <h3 className={groupHeadingClass}>Selected projects</h3>
+                        <h3 id="experience-projects-heading" className={groupHeadingClass}>Selected projects</h3>
                     </ScrollReveal>
 
-                    <ScrollReveal className="mt-8 sm:mt-10" y={32} delay={80}>
-                        <ProjectTimeline projects={leadProjects} />
-                    </ScrollReveal>
+                    <ExperienceProjectGrid projects={selectedExperienceProjects} />
                 </div>
 
                 <div className="mt-16 sm:mt-24">

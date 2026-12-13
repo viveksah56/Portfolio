@@ -5,6 +5,7 @@ import HeroActions from '@/components/hero/hero-actions';
 import HeroEntrance from '@/components/hero/hero-entrance';
 import HeroBackdrop from '@/components/hero-backdrop';
 import { Badge } from '@/components/ui/badge';
+import { TypewriterEffect } from '@/components/ui/typewriter-effect';
 import { siteConfig } from '@/content/site';
 import { heroStack, heroStats } from '@/lib/hero';
 
@@ -142,7 +143,7 @@ export default function HeroSections() {
                         </p>
 
                         <h1 data-hero-enter className="type-display mt-4 text-foreground max-sm:text-[clamp(1.75rem,8vw,2.125rem)] max-sm:[text-wrap:wrap] sm:mt-9">
-                            <span className="block">{siteConfig.name}{' — '}</span>
+                            <span className="block"><TypewriterEffect text={siteConfig.name} />{' — '}</span>
                             <span className="relative block text-brand">
                                 {siteConfig.role}
                                 <span aria-hidden className="hero-underline" />

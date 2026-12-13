@@ -92,20 +92,22 @@ export default function ProjectsPage() {
                         Back to portfolio
                     </Link>
 
-                    <p className="type-caption flex items-center gap-4 font-semibold uppercase tracking-[0.2em] text-muted-foreground sm:text-sm">
-                        <span className="text-brand">Directory</span>
-                        <span>
-                            <CountUp value={caseStudies.length} duration={0.8} /> Case Studies
-                        </span>
-                    </p>
+                    <header className="page-intro">
+                        <p className="type-caption flex items-center gap-4 font-semibold uppercase tracking-[0.2em] text-muted-foreground sm:text-sm">
+                            <span className="text-brand">Directory</span>
+                            <span>
+                                <CountUp value={caseStudies.length} duration={0.8} /> Case Studies
+                            </span>
+                        </p>
 
-                    <h1 className="type-display mt-4 max-w-[18ch] text-foreground">
-                        Projects &amp; <span className="text-brand">Case Studies</span>
-                    </h1>
+                        <h1 className="type-display mt-4 max-w-[18ch] text-foreground">
+                            Projects &amp; <span className="text-brand">Case Studies</span>
+                        </h1>
 
-                    <p className="type-subhead mt-4 max-w-[54ch] text-muted-foreground max-sm:text-base max-sm:leading-relaxed sm:mt-5">
-                        {pageDescription}
-                    </p>
+                        <p className="type-subhead mt-4 max-w-[54ch] text-muted-foreground max-sm:text-base max-sm:leading-relaxed sm:mt-5">
+                            {pageDescription}
+                        </p>
+                    </header>
 
                     <div className="mt-7 sm:mt-12">
                         <ProjectsDirectory projects={caseStudies} />

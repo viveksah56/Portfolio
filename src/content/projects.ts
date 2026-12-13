@@ -362,8 +362,9 @@ export const featuredProjects = projectCatalog
     .filter((project) => project.featured)
     .sort((first, second) => first.index.localeCompare(second.index));
 
-export const workTimelineProjects = [
+const workTimelineProjects = [
     {
+        slug: 'examnepal',
         name: 'ExamNepal',
         description:
             'Online examination and learning platform with mock tests, assessments, analytics, and user management for students, institutes, and corporate organizations, with a companion admin dashboard for exams and question banks.',
@@ -371,12 +372,14 @@ export const workTimelineProjects = [
         url: 'https://www.examsnepal.com',
     },
     {
+        slug: 'medishop',
         name: 'Medishop',
         description:
             'Online medical e-commerce platform for browsing and purchasing healthcare and pharmacy products, with an admin system for inventory, orders, and customer management.',
         technologies: ['Next.js', 'React.js', 'Context API', 'Tailwind CSS', 'Shadcn/UI', 'Chart.js', 'Java', 'Spring Boot', 'MySQL', 'Cloudinary'],
     },
     {
+        slug: 'babycare-marketplace',
         name: 'BabyCare Marketplace',
         description:
             'Multi-vendor marketplace for baby and parenting products, with a dedicated admin dashboard for managing products, orders, users, and vendors.',
@@ -384,6 +387,7 @@ export const workTimelineProjects = [
         url: 'https://www.thebabycareapp.com',
     },
     {
+        slug: 'lookscart',
         name: 'LooksCart',
         description:
             'Eyewear e-commerce platform for prescription glasses, sunglasses, and fashion eyewear, with integrated online checkout and payment processing.',
@@ -391,6 +395,7 @@ export const workTimelineProjects = [
         url: 'https://www.lookscart.com',
     },
     {
+        slug: 'dwork-it',
         name: 'Dwork-it',
         description:
             'Corporate website and digital platform showcasing IT services and software solutions, built with server-side rendering and structured SEO.',
@@ -447,3 +452,5 @@ export const workTimelineProjects = [
         url: 'https://blackandwhite-frontend.vercel.app',
     },
 ] as const;
+
+export const selectedExperienceProjects = workTimelineProjects.filter(project => 'slug' in project);

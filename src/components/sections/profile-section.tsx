@@ -29,7 +29,7 @@ export default function ProfileSection({ standalone = false }: { standalone?: bo
                     </Link>
                 ) : null}
 
-                <header className="mb-6 border-b border-border pb-6 sm:mb-8 sm:pb-8">
+                <header className={`${standalone ? 'page-intro ' : ''}mb-6 border-b border-border pb-6 sm:mb-8 sm:pb-8`}>
                     <Heading
                         id="profile-heading"
                         className={standalone ? 'text-4xl font-semibold tracking-tight sm:text-5xl' : 'type-headline text-foreground'}

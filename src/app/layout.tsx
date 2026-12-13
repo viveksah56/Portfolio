@@ -35,7 +35,6 @@ export const metadata: Metadata = {
         apple: { url: '/brand/bibek-sah-180.png', sizes: '180x180', type: 'image/png' },
     },
     category: 'technology',
-    alternates: { canonical: '/', languages: { 'en-US': '/', 'x-default': '/' } },
     openGraph: {
         type: 'website',
         url: siteUrl,
@@ -95,7 +94,7 @@ export default function RootLayout({ children }: Readonly<{ children: ReactNode 
             <head>
                 <script dangerouslySetInnerHTML={{ __html: themeInitScript + splashInitScript }} />
                 <noscript>
-                    <style>{'.splash-root{display:none}'}</style>
+                    <style>{'.splash-root{display:none}[data-scroll-reveal]{opacity:1!important;transform:none!important}'}</style>
                 </noscript>
                 <JsonLd data={structuredData} />
             </head>

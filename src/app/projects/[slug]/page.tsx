@@ -32,15 +32,18 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const canonicalUrl = `${seoData.siteUrl}/projects/${study.slug}`;
   const socialImageUrl = `${seoData.siteUrl}/projects/${study.slug}/opengraph-image`;
   const pageTitle = `${study.name} — ${study.category} Case Study`;
+  const socialTitle = `${pageTitle} | ${siteConfig.name}`;
 
   return {
     title: pageTitle,
     description: study.description,
     keywords: [study.name, study.category, ...study.scope, ...study.focusAreas, siteConfig.name],
     openGraph: {
-      title: pageTitle,
+      title: socialTitle,
       description: study.description,
       type: 'article',
+      siteName: siteConfig.name,
+      locale: seoData.locale,
       url: canonicalUrl,
       images: [
         {
@@ -53,7 +56,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     },
     twitter: {
       card: 'summary_large_image',
-      title: pageTitle,
+      title: socialTitle,
       description: study.description,
       images: [{ url: socialImageUrl, alt: `${study.name} — Case Study by ${siteConfig.name}` }],
     },
@@ -128,27 +131,29 @@ async function CaseStudyContent({ params }: { params: Promise<{ slug: string }> 
             All projects
           </Link>
 
-          {/* Header metadata */}
-          <div className="mb-4 flex flex-wrap items-center gap-3">
-            <span className="text-xs font-mono uppercase tracking-wider text-muted-foreground">
-              {study.category}
-            </span>
-            <Badge variant="outline" className="rounded-full">
-              {study.url ? 'Live production' : 'Case study'}
-            </Badge>
-          </div>
+          <header className="page-intro">
+            {/* Header metadata */}
+            <div className="mb-4 flex flex-wrap items-center gap-3">
+              <span className="text-xs font-mono uppercase tracking-wider text-muted-foreground">
+                {study.category}
+              </span>
+              <Badge variant="outline" className="rounded-full">
+                {study.url ? 'Live production' : 'Case study'}
+              </Badge>
+            </div>
 
-          <h1 className="mb-6 text-4xl font-bold tracking-tight sm:text-5xl md:text-7xl">
-            {study.name}
-          </h1>
+            <h1 className="mb-6 text-4xl font-bold tracking-tight sm:text-5xl md:text-7xl">
+              {study.name}
+            </h1>
 
-          <p className="mb-8 text-xl font-light leading-snug text-muted-foreground md:text-2xl">
-            {study.tagline}
-          </p>
+            <p className="mb-8 text-xl font-light leading-snug text-muted-foreground md:text-2xl">
+              {study.tagline}
+            </p>
 
-          <p className="mb-16 max-w-3xl text-base leading-relaxed text-muted-foreground md:text-lg">
-            {study.description}
-          </p>
+            <p className="mb-16 max-w-3xl text-base leading-relaxed text-muted-foreground md:text-lg">
+              {study.description}
+            </p>
+          </header>
 
           {/* Key specification matrix */}
           <div className="mb-16 divide-y divide-border border-t border-border">

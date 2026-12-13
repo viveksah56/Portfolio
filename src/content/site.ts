@@ -19,6 +19,7 @@ export const navLinks = [
     { label: 'Experience', href: '/#experience' },
     { label: 'Work', href: '/#work' },
     { label: 'Profile', href: '/profile' },
+    { label: 'Services', href: '/#services' },
     { label: 'Contact', href: '/#contact' },
 ] as const;
 
