@@ -8,44 +8,14 @@ import JsonLd from '@/components/json-ld';
 import ProjectsDirectory from '@/components/projects/projects-directory';
 import { siteConfig } from '@/content/site';
 import { caseStudies } from '@/lib/case-studies';
-import { seoData } from '@/lib/seo';
+import { pageMetadata, seoData } from '@/lib/seo';
 
-const pageTitle = 'Projects & Case Studies';
+const pageTitle = 'Web Development Projects & Case Studies';
 const pageDescription =
     'Production web applications, storefronts, multi-vendor marketplaces, and admin dashboards built with React, Next.js, TypeScript, and Java Spring Boot.';
 const canonicalUrl = `${seoData.siteUrl}/projects`;
 
-export const metadata: Metadata = {
-    title: pageTitle,
-    description: pageDescription,
-    alternates: {
-        canonical: canonicalUrl,
-        languages: {
-            'en-US': canonicalUrl,
-            'x-default': canonicalUrl,
-        },
-    },
-    openGraph: {
-        type: 'website',
-        url: canonicalUrl,
-        title: `${pageTitle} | ${siteConfig.name}`,
-        description: pageDescription,
-        images: [
-            {
-                url: `${seoData.siteUrl}${seoData.socialCard.url}`,
-                width: seoData.socialCard.width,
-                height: seoData.socialCard.height,
-                alt: `${pageTitle} — ${siteConfig.name}`,
-            },
-        ],
-    },
-    twitter: {
-        card: 'summary_large_image',
-        title: `${pageTitle} | ${siteConfig.name}`,
-        description: pageDescription,
-        images: [`${seoData.siteUrl}${seoData.socialCard.url}`],
-    },
-};
+export const metadata: Metadata = pageMetadata('/projects', pageTitle, pageDescription);
 
 export default function ProjectsPage() {
     const jsonLd = {
@@ -59,10 +29,12 @@ export default function ProjectsPage() {
                 description: pageDescription,
                 inLanguage: 'en',
                 isPartOf: { '@id': `${seoData.siteUrl}/#website` },
+                mainEntity: { '@id': `${canonicalUrl}#projects` },
                 about: { '@id': `${seoData.siteUrl}/#person` },
             },
             {
                 '@type': 'ItemList',
+                '@id': `${canonicalUrl}#projects`,
                 itemListElement: caseStudies.map((study, index) => ({
                     '@type': 'ListItem',
                     position: index + 1,

@@ -13,7 +13,7 @@ export function StatCard({ label, value, icon: Icon }: StatCardProps) {
                 <span>{label}</span>
                 <Icon className="size-4 shrink-0" aria-hidden="true" />
             </div>
-            <p className="mt-2 text-2xl font-semibold tabular-nums sm:text-3xl">{value.toLocaleString()}</p>
+            <p className="mt-2 text-2xl font-semibold tabular-nums sm:text-3xl">{value.toLocaleString('en-US')}</p>
         </div>
     );
 }

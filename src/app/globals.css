@@ -435,6 +435,20 @@
   }
 }
 
+@utility portfolio-card {
+  border: 1px solid color-mix(in oklab, var(--border) 75%, transparent);
+  border-radius: var(--radius-3xl);
+  background-color: transparent;
+}
+
+@utility portfolio-card-accent {
+  background-image: radial-gradient(
+    ellipse at top right,
+    color-mix(in oklab, var(--brand) 12%, transparent),
+    transparent 62%
+  );
+}
+
 @utility cv-auto {
   content-visibility: auto;
   contain-intrinsic-size: auto 800px;

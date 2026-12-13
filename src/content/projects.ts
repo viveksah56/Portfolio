@@ -28,6 +28,8 @@ export type PortfolioProjectSummary = {
 };
 
 export type PortfolioProject = PortfolioProjectSummary & {
+    searchTitle: string;
+    searchDescription: string;
     challenge: string;
     process: readonly CaseStudyProcessStep[];
     outcome: string;
@@ -63,6 +65,8 @@ const dworkLabs = {
 export const projectCatalog: readonly (PortfolioProject | PortfolioProjectSummary)[] = [
     {
         slug: 'examnepal',
+        searchTitle: 'ExamNepal Online Exam Platform Case Study',
+        searchDescription: 'How Bibek Sah built mock tests, assessment analytics, and a question bank dashboard for ExamNepal with Next.js, Spring Boot, and PostgreSQL.',
         featured: true,
         index: '03',
         category: 'Education platform',
@@ -116,6 +120,8 @@ export const projectCatalog: readonly (PortfolioProject | PortfolioProjectSummar
     },
     {
         slug: 'medishop',
+        searchTitle: 'Medishop Pharmacy E-commerce Case Study',
+        searchDescription: 'Explore the Medishop pharmacy storefront and admin dashboard. See how Bibek Sah connected product browsing, orders, and inventory with Next.js and Spring Boot.',
         featured: true,
         index: '05',
         category: 'Healthcare e-commerce',
@@ -167,6 +173,8 @@ export const projectCatalog: readonly (PortfolioProject | PortfolioProjectSummar
     },
     {
         slug: 'babycare-marketplace',
+        searchTitle: 'BabyCare Multi-Vendor Marketplace Case Study',
+        searchDescription: 'See how Bibek Sah built the BabyCare marketplace with Next.js and Node.js, including APIs and dashboards for managing vendors, products, and orders.',
         featured: true,
         index: '02',
         category: 'Multi-vendor marketplace',
@@ -215,6 +223,8 @@ export const projectCatalog: readonly (PortfolioProject | PortfolioProjectSummar
     },
     {
         slug: 'lookscart',
+        searchTitle: 'LooksCart Eyewear Store Case Study',
+        searchDescription: 'Follow the LooksCart shopping experience from browsing prescription glasses to checkout. See how Bibek Sah integrated payments into a React storefront.',
         featured: true,
         index: '01',
         category: 'E-commerce',
@@ -263,6 +273,8 @@ export const projectCatalog: readonly (PortfolioProject | PortfolioProjectSummar
     },
     {
         slug: 'dwork-it',
+        searchTitle: 'Dwork-it Next.js Website & SEO Case Study',
+        searchDescription: 'How Bibek Sah used Next.js server rendering and technical SEO to make Dwork-it’s software services easier to discover and its corporate website faster to load.',
         featured: false,
         index: '07',
         category: 'Corporate website',
@@ -311,6 +323,8 @@ export const projectCatalog: readonly (PortfolioProject | PortfolioProjectSummar
     },
     {
         slug: 'applymyfile',
+        searchTitle: 'ApplyMyFile Visa Application Case Study',
+        searchDescription: 'See how Bibek Sah used React and Next.js to guide ApplyMyFile clients through visa applications, document collection, and multi-step forms.',
         featured: false,
         index: '06',
         category: 'Consultancy platform',

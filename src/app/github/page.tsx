@@ -3,48 +3,48 @@ import Link from 'next/link';
 import { ArrowLeft } from 'lucide-react';
 import Header from '@/components/Header';
 import { GithubActivity } from '@/features/github';
-import { siteConfig } from '@/content/site';
-import { seoData } from '@/lib/seo';
+import JsonLd from '@/components/json-ld';
+import { fetchGithubProfile } from '@/features/github/api/github.api';
+import { GITHUB, siteConfig } from '@/content/site';
+import { pageMetadata, seoData } from '@/lib/seo';
 
-const pageTitle = 'GitHub Activity';
-const pageDescription = `Explore ${siteConfig.name}'s public GitHub contributions, activity, and development stats.`;
+const pageTitle = 'GitHub Activity & Pinned Repositories';
+const pageDescription = `Explore ${siteConfig.name}’s GitHub contributions over the past year, view pinned repositories, and follow links to the source code on GitHub.`;
 const canonicalUrl = `${seoData.siteUrl}/github`;
 
-export const metadata: Metadata = {
-    title: pageTitle,
-    description: pageDescription,
-    alternates: {
-        canonical: canonicalUrl,
-        languages: {
-            'en-US': canonicalUrl,
-            'x-default': canonicalUrl,
+export const metadata: Metadata = pageMetadata('/github', pageTitle, pageDescription);
+
+const githubStructuredData = {
+    '@context': 'https://schema.org',
+    '@graph': [
+        {
+            '@type': 'WebPage',
+            '@id': `${canonicalUrl}#webpage`,
+            url: canonicalUrl,
+            name: `${pageTitle} | ${siteConfig.name}`,
+            description: pageDescription,
+            inLanguage: 'en',
+            isPartOf: { '@id': `${seoData.siteUrl}/#website` },
+            about: { '@id': `${seoData.siteUrl}/#person` },
+            relatedLink: GITHUB,
         },
-    },
-    openGraph: {
-        title: `${pageTitle} | ${siteConfig.name}`,
-        description: pageDescription,
-        type: 'profile',
-        url: canonicalUrl,
-        images: [
-            {
-                url: `${seoData.siteUrl}${seoData.socialCard.url}`,
-                width: seoData.socialCard.width,
-                height: seoData.socialCard.height,
-                alt: `${pageTitle} — ${siteConfig.name}`,
-            },
-        ],
-    },
-    twitter: {
-        card: 'summary_large_image',
-        title: `${pageTitle} | ${siteConfig.name}`,
-        description: pageDescription,
-        images: [`${seoData.siteUrl}${seoData.socialCard.url}`],
-    },
+        {
+            '@type': 'BreadcrumbList',
+            itemListElement: [
+                { '@type': 'ListItem', position: 1, name: siteConfig.name, item: seoData.siteUrl },
+                { '@type': 'ListItem', position: 2, name: 'Profile', item: `${seoData.siteUrl}/profile` },
+                { '@type': 'ListItem', position: 3, name: 'GitHub activity', item: canonicalUrl },
+            ],
+        },
+    ],
 };
 
-export default function GithubPage() {
+export default async function GithubPage() {
+    // Keep the client query available if GitHub is unavailable during prerendering.
+    const profile = await fetchGithubProfile().catch(() => undefined);
     return (
         <>
+            <JsonLd data={githubStructuredData} />
             <Header />
             <main id="main" tabIndex={-1} className="min-h-svh bg-background text-foreground focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring">
                 <div className="mx-auto w-full max-w-6xl px-5 pt-24 pb-24 sm:px-8 sm:pt-32">
@@ -64,7 +64,7 @@ export default function GithubPage() {
                     </header>
 
                     <div className="mt-6 sm:mt-8">
-                        <GithubActivity view="profile" />
+                        <GithubActivity view="profile" initialData={profile} />
                     </div>
                 </div>
             </main>

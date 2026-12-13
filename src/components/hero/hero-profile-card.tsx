@@ -7,7 +7,7 @@ export default function HeroProfileCard({ role }: { role: string }) {
     return (
         <article
             aria-labelledby="hero-profile-heading"
-            className="relative isolate rounded-3xl border border-border/75 px-4 pt-4 pb-3 sm:px-6 sm:pt-5 sm:pb-4"
+            className="portfolio-card relative isolate px-4 pt-4 pb-3 sm:px-6 sm:pt-5 sm:pb-4"
         >
             <div className="flex items-center gap-3">
                 <Image
@@ -29,6 +29,7 @@ export default function HeroProfileCard({ role }: { role: string }) {
             <div className="pointer-events-none relative -mx-4 aspect-[2/1] sm:-mx-6">
                 <Image
                     src="/brand/hero-himalayas.webp"
+                    preload
                     alt=""
                     fill
                     sizes="(min-width: 1280px) 478px, (min-width: 1024px) 40vw, (min-width: 768px) 640px, 94vw"

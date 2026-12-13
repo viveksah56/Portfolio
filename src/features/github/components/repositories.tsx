@@ -29,7 +29,7 @@ function LanguageDot({ repo }: { repo: GithubRepo }) {
     );
 }
 
-export function RepoCard({ repo, headingLevel = 3 }: { repo: GithubRepo; headingLevel?: 3 | 4 }) {
+export function RepoCard({ repo, referenceTime, headingLevel = 3 }: { referenceTime?: number; repo: GithubRepo; headingLevel?: 3 | 4 }) {
     const Heading = headingLevel === 4 ? 'h4' : 'h3';
 
     return (
@@ -69,7 +69,7 @@ export function RepoCard({ repo, headingLevel = 3 }: { repo: GithubRepo; heading
                         <span className="sr-only">Forks</span>
                         {repo.forkCount}
                     </span>
-                    <span className="ml-auto">Updated {formatRelativeTime(repo.pushedAt)}</span>
+                    <span className="ml-auto">Updated {formatRelativeTime(repo.pushedAt, referenceTime)}</span>
                 </div>
             </div>
         </a>

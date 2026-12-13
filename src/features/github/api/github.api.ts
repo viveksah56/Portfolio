@@ -1,6 +1,6 @@
 import 'server-only';
 import axios from 'axios';
-import { connection } from 'next/server';
+import { cacheLife } from 'next/cache';
 import type { GithubRepo, GithubContributionDay, GithubProfile } from '../github.types';
 
 type GraphqlResponse = {
@@ -239,7 +239,8 @@ async function fetchPublicGithubProfile(login: string): Promise<GithubProfile> {
 }
 
 export async function fetchGithubProfile(): Promise<GithubProfile> {
-  await connection();
+  'use cache';
+  cacheLife('minutes');
   const token = process.env.GITHUB_TOKEN;
   const login = process.env.GITHUB_USERNAME || 'viveksah56';
 

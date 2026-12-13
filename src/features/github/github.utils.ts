@@ -45,8 +45,8 @@ const RELATIVE_UNITS: [Intl.RelativeTimeFormatUnit, number][] = [
     ['minute', 60],
 ];
 
-export function formatRelativeTime(iso: string) {
-    const seconds = (new Date(iso).getTime() - Date.now()) / 1000;
+export function formatRelativeTime(iso: string, now = Date.now()) {
+    const seconds = (new Date(iso).getTime() - now) / 1000;
 
     for (const [unit, size] of RELATIVE_UNITS) {
         if (Math.abs(seconds) >= size) return relativeFormatter.format(Math.round(seconds / size), unit);

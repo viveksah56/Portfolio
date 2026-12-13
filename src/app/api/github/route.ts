@@ -1,7 +1,8 @@
-import { NextResponse } from 'next/server';
+import { connection, NextResponse } from 'next/server';
 import { fetchGithubProfile } from '@/features/github/api/github.api';
 
 export async function GET() {
+  await connection();
   try {
     const profile = await fetchGithubProfile();
     return NextResponse.json(profile);

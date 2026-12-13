@@ -15,11 +15,11 @@ export default function ExperienceProjectGrid({ projects }: { projects: typeof s
 
                 return (
                     <li key={project.slug} className={cn('min-w-0', featured && 'sm:col-span-2')}>
-                        <ScrollReveal className="h-full" y={12} duration={0.42} delay={index * 40}>
+                        <ScrollReveal className="h-full" y={18} duration={0.5} delay={Math.min(index, 3) * 55}>
                             <article
                                 className={cn(
-                                    'flex h-full flex-col rounded-2xl border border-border bg-card p-4 hover:border-brand/40 focus-within:border-brand/40 motion-safe:transition-[border-color,transform] motion-safe:duration-200 motion-safe:hover:-translate-y-0.5 sm:p-6',
-                                    featured && 'border-brand/25 bg-linear-to-br from-brand/10 to-card md:grid md:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] md:gap-6 xl:gap-8',
+                                    'portfolio-card flex h-full flex-col p-4 transition-colors hover:border-brand/40 focus-within:border-brand/40 motion-reduce:transition-none sm:p-6',
+                                    featured && 'portfolio-card-accent border-brand/25 md:grid md:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] md:gap-6 xl:gap-8',
                                 )}
                             >
                                 <div>
@@ -33,7 +33,7 @@ export default function ExperienceProjectGrid({ projects }: { projects: typeof s
                                     <ul aria-label={`${project.name} technologies`} className="mb-4 flex flex-wrap gap-1.5">
                                         {project.technologies.slice(0, 6).map(technology => (
                                             <li key={technology}>
-                                                <Badge variant="secondary" className="h-auto rounded-full px-2.5 py-0.5">{technology}</Badge>
+                                                <Badge variant="secondary" className="h-auto rounded-full border border-border/70 bg-transparent px-2.5 py-0.5 text-muted-foreground">{technology}</Badge>
                                             </li>
                                         ))}
                                     </ul>

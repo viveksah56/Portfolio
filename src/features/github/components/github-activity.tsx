@@ -20,12 +20,13 @@ function GithubMark({ className }: { className?: string }) {
 }
 
 type GithubActivityProps = {
+    initialData?: import('../github.types').GithubProfile;
     view?: 'overview' | 'profile';
     headingLevel?: 2 | 3;
 };
 
-export function GithubActivity({ view = 'overview', headingLevel = view === 'profile' ? 2 : 3 }: GithubActivityProps) {
-    const { data, isPending, isError, refetch } = useGithubProfile();
+export function GithubActivity({ initialData, view = 'overview', headingLevel = view === 'profile' ? 2 : 3 }: GithubActivityProps) {
+    const { data = initialData, isPending, isError, refetch } = useGithubProfile();
     const reducedMotion = useReducedMotion();
     const isProfile = view === 'profile';
 
@@ -75,7 +76,7 @@ export function GithubActivity({ view = 'overview', headingLevel = view === 'pro
         );
     }
 
-    if (isPending) {
+    if (isPending && !data) {
         return (
             <div
                 className="h-96 animate-pulse rounded-2xl bg-muted motion-reduce:animate-none"
@@ -102,10 +103,10 @@ export function GithubActivity({ view = 'overview', headingLevel = view === 'pro
     const highlights = activity ? [
         { label: 'Current streak', value: `${activity.streak.current} days` },
         { label: 'Longest streak', value: `${activity.streak.longest} days` },
-        { label: 'Commits', value: activity.breakdown.commits.toLocaleString() },
-        { label: 'Pull requests', value: activity.breakdown.pullRequests.toLocaleString() },
-        { label: 'Issues', value: activity.breakdown.issues.toLocaleString() },
-        { label: 'Code reviews', value: activity.breakdown.reviews.toLocaleString() },
+        { label: 'Commits', value: activity.breakdown.commits.toLocaleString('en-US') },
+        { label: 'Pull requests', value: activity.breakdown.pullRequests.toLocaleString('en-US') },
+        { label: 'Issues', value: activity.breakdown.issues.toLocaleString('en-US') },
+        { label: 'Code reviews', value: activity.breakdown.reviews.toLocaleString('en-US') },
     ] : [];
 
     return (
@@ -189,7 +190,7 @@ export function GithubActivity({ view = 'overview', headingLevel = view === 'pro
                                         viewport={{ once: true, amount: 0.3 }}
                                         transition={{ duration: reducedMotion ? 0 : 0.42, delay: reducedMotion ? 0 : index * 0.075, ease: 'easeOut' }}
                                     >
-                                        <RepoCard repo={repo} headingLevel={4} />
+                                        <RepoCard repo={repo} headingLevel={4} referenceTime={Date.parse(data.updatedAt)} />
                                     </motion.li>
                                 ))}
                             </ul>

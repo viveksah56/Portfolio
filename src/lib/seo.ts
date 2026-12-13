@@ -1,10 +1,11 @@
+import type { Metadata } from 'next';
 import { siteConfig } from '@/content/site';
 
 export const seoData = {
     siteUrl: (process.env.NEXT_PUBLIC_SITE_URL ?? 'https://www.bibeksah1.com.np').replace(/\/$/, ''),
     title: `${siteConfig.name} — ${siteConfig.role}`,
     description:
-        'Full stack developer in Kathmandu, Nepal, building storefronts, dashboards, and web applications with React, Next.js, TypeScript, and Spring Boot.',
+        'Bibek Sah is a full stack developer in Kathmandu, Nepal. Explore his React and Next.js storefronts, admin dashboards, and Spring Boot APIs.',
     keywords: [
         'Bibek Sah',
         'Full Stack Developer',
@@ -56,3 +57,23 @@ export const seoData = {
         'CI/CD',
     ],
 } as const;
+
+export function pageMetadata(path: string, title: string, description: string, type: 'website' | 'profile' | 'article' = 'website'): Metadata {
+    const url = new URL(path, seoData.siteUrl).href;
+    const socialTitle = `${title} | ${siteConfig.name}`;
+    const images = [type === 'article'
+        ? { ...seoData.socialCard, url: `${url}/opengraph-image`, alt: socialTitle }
+        : seoData.socialCard];
+
+    return {
+        title,
+        description,
+        alternates: { canonical: url },
+        openGraph: {
+            type, title: socialTitle, description, url, images,
+            siteName: siteConfig.name,
+            locale: seoData.locale,
+        },
+        twitter: { card: 'summary_large_image', title: socialTitle, description, images },
+    };
+}

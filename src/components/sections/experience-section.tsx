@@ -45,7 +45,7 @@ export default function ExperienceSection() {
                     <ul className="space-y-6">
                         {experience.map((job) => (
                             <li key={`${job.company}-${job.position}`}>
-                                <ScrollReveal y={28}>
+                                <ScrollReveal y={20} duration={0.55}>
                                     <ExperienceCard job={job} />
                                 </ScrollReveal>
                             </li>
@@ -66,9 +66,9 @@ export default function ExperienceSection() {
                         <h3 className={groupHeadingClass}><TypewriterEffect text="Education & certifications" /></h3>
                     </ScrollReveal>
 
-                    <ScrollReveal className="mt-8 sm:mt-10" y={28} delay={80}>
+                    <div className="mt-8 sm:mt-10">
                         <EducationGrid items={educationData} />
-                    </ScrollReveal>
+                    </div>
                 </div>
             </div>
         </section>

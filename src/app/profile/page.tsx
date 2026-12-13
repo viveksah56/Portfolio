@@ -3,33 +3,14 @@ import Header from '@/components/Header';
 import JsonLd from '@/components/json-ld';
 import ProfileSection from '@/components/sections/profile-section';
 import { siteConfig } from '@/content/site';
-import { seoData } from '@/lib/seo';
+import { pageMetadata, seoData } from '@/lib/seo';
 
-const title = 'Developer Profile';
+const title = 'Developer Profile, GitHub & LinkedIn';
 const socialTitle = `${title} | ${siteConfig.name}`;
 const description = `Explore ${siteConfig.name}’s GitHub activity, top programming languages, and LinkedIn profile. Full stack developer based in ${siteConfig.location}.`;
 const canonical = `${seoData.siteUrl}/profile`;
 
-export const metadata: Metadata = {
-    title,
-    description,
-    alternates: { canonical },
-    openGraph: {
-        type: 'profile',
-        title: socialTitle,
-        siteName: siteConfig.name,
-        locale: seoData.locale,
-        description,
-        url: canonical,
-        images: [seoData.socialCard],
-    },
-    twitter: {
-        card: 'summary_large_image',
-        title: socialTitle,
-        description,
-        images: [seoData.socialCard],
-    },
-};
+export const metadata: Metadata = pageMetadata('/profile', title, description, 'profile');
 
 const profileStructuredData = {
     '@context': 'https://schema.org',

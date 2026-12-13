@@ -1,3 +1,4 @@
+import { services } from '@/content/services';
 import { educationData } from '@/content/experience';
 import { selectedExperienceProjects } from '@/content/projects';
 import { contactData, siteConfig } from '@/content/site';
@@ -8,7 +9,7 @@ const { siteUrl, description, knowsAbout } = seoData;
 const sameAs = contactData.socials.map((social) => social.href);
 
 const alumniOf = educationData
-    .filter((item) => item.institution === 'Pokhara University' || item.institution.includes('ISMT') || item.institution.includes('Sunderland'))
+    .filter((item) => item.status.startsWith('Graduated'))
     .map((item) => ({
         '@type': 'EducationalOrganization',
         name: item.institution,
@@ -67,6 +68,25 @@ export const homeStructuredData = {
             inLanguage: 'en',
             isPartOf: { '@id': `${siteUrl}/#website` },
             about: { '@id': `${siteUrl}/#person` },
+            mentions: [
+                { '@id': `${siteUrl}/#experience-projects-heading` },
+                { '@id': `${siteUrl}/#services` },
+            ],
+        },
+        {
+            '@type': 'ItemList',
+            '@id': `${siteUrl}/#services`,
+            name: 'Software Development Services',
+            itemListElement: services.map(({ title, description }, index) => ({
+                '@type': 'ListItem',
+                position: index + 1,
+                item: {
+                    '@type': 'Service',
+                    name: title,
+                    description,
+                    provider: { '@id': `${siteUrl}/#person` },
+                },
+            })),
         },
         {
             '@type': 'ItemList',

@@ -12,7 +12,7 @@ import ProfileSection from '@/components/sections/profile-section';
 import { homeStructuredData } from '@/lib/structured-data';
 
 export const metadata: Metadata = {
-    alternates: { canonical: '/', languages: { 'en-US': '/', 'x-default': '/' } },
+    alternates: { canonical: '/' },
 };
 
 export default function Home() {

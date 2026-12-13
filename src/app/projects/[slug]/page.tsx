@@ -9,7 +9,7 @@ import JsonLd from '@/components/json-ld';
 import { Badge } from '@/components/ui/badge';
 import { siteConfig } from '@/content/site';
 import { caseStudies, getCaseStudy } from '@/lib/case-studies';
-import { seoData } from '@/lib/seo';
+import { pageMetadata, seoData } from '@/lib/seo';
 
 interface PageProps {
   params: Promise<{ slug: string }>;
@@ -29,45 +29,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     };
   }
 
-  const canonicalUrl = `${seoData.siteUrl}/projects/${study.slug}`;
-  const socialImageUrl = `${seoData.siteUrl}/projects/${study.slug}/opengraph-image`;
-  const pageTitle = `${study.name} — ${study.category} Case Study`;
-  const socialTitle = `${pageTitle} | ${siteConfig.name}`;
-
-  return {
-    title: pageTitle,
-    description: study.description,
-    keywords: [study.name, study.category, ...study.scope, ...study.focusAreas, siteConfig.name],
-    openGraph: {
-      title: socialTitle,
-      description: study.description,
-      type: 'article',
-      siteName: siteConfig.name,
-      locale: seoData.locale,
-      url: canonicalUrl,
-      images: [
-        {
-          url: socialImageUrl,
-          width: seoData.socialCard.width,
-          height: seoData.socialCard.height,
-          alt: `${study.name} — Case Study by ${siteConfig.name}`,
-        },
-      ],
-    },
-    twitter: {
-      card: 'summary_large_image',
-      title: socialTitle,
-      description: study.description,
-      images: [{ url: socialImageUrl, alt: `${study.name} — Case Study by ${siteConfig.name}` }],
-    },
-    alternates: {
-      canonical: canonicalUrl,
-      languages: {
-        'en-US': canonicalUrl,
-        'x-default': canonicalUrl,
-      },
-    },
-  };
+  return pageMetadata(`/projects/${study.slug}`, study.searchTitle, study.searchDescription, 'article');
 }
 
 const labelClass = 'text-[11px] font-semibold uppercase tracking-[0.2em] text-muted-foreground sm:text-xs';
@@ -96,7 +58,8 @@ async function CaseStudyContent({ params }: { params: Promise<{ slug: string }> 
         name: study.name,
         description: study.description,
         url: pageUrl,
-        sameAs: study.url,
+        image: `${pageUrl}/opengraph-image`,
+        about: { '@type': 'WebSite', name: study.name, url: study.url },
         genre: study.category,
         keywords: [...study.scope, ...study.focusAreas].join(', '),
         creator: { '@id': `${seoData.siteUrl}/#person` },
