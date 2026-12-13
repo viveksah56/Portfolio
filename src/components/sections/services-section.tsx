@@ -30,7 +30,7 @@ export default function ServicesSection() {
         <section
             id="services"
             aria-labelledby="services-heading"
-            className="cv-auto scroll-mt-20 py-10 sm:py-14 lg:py-16"
+            className="cv-auto py-10 sm:py-14 lg:py-16"
         >
             <div className="mx-auto w-full max-w-6xl px-5 sm:px-8">
                 <ScrollReveal y={12} duration={0.42}>

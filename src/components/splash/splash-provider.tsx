@@ -4,6 +4,7 @@ import {
     createContext,
     useCallback,
     useContext,
+    useEffect,
     useMemo,
     useState,
     useSyncExternalStore,
@@ -30,7 +31,8 @@ function subscribe(callback: () => void) {
 
 function getSkipSnapshot() {
     return typeof window !== 'undefined'
-        ? window.matchMedia('(prefers-reduced-motion: reduce)').matches
+        ? document.documentElement.dataset.splash === 'seen' ||
+          window.matchMedia('(prefers-reduced-motion: reduce)').matches
         : false;
 }
 
@@ -42,6 +44,26 @@ export function SplashProvider({ children }: { children: ReactNode }) {
     const reduced = useSyncExternalStore(subscribe, getSkipSnapshot, getServerSkip);
     const [mode, setMode] = useState<Mode>('auto');
     const [run, setRun] = useState(0);
+
+    useEffect(() => {
+        const { dataset } = document.documentElement;
+        const fragment = dataset.initialFragment;
+        if (!fragment) return;
+
+        const frame = requestAnimationFrame(() => {
+            if (fragment === window.location.hash) {
+                try {
+                    const id = decodeURIComponent(fragment.slice(1));
+                    document.getElementById(id)?.scrollIntoView({ behavior: 'instant' });
+                } catch {
+                    // The browser handles malformed fragments.
+                }
+            }
+            delete dataset.initialFragment;
+        });
+
+        return () => cancelAnimationFrame(frame);
+    }, []);
 
     const handleDone = useCallback(() => {
         document.documentElement.dataset.splash = 'seen';

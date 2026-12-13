@@ -53,7 +53,7 @@ export default function ExperienceSection() {
                 </div>
 
                 <div className="mt-16 sm:mt-24">
-                    <ScrollReveal y={16} duration={0.7}>
+                    <ScrollReveal y={0} duration={0.42}>
                         <h3 id="experience-projects-heading" className={groupHeadingClass}>Selected projects</h3>
                     </ScrollReveal>
 

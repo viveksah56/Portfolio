@@ -573,6 +573,14 @@
   }
 }
 
+html[data-initial-fragment] {
+  scroll-behavior: auto;
+}
+
+html[data-splash='seen'] .splash-root {
+  display: none;
+}
+
 @media (prefers-reduced-motion: no-preference) {
   html[data-splash='seen'] .page-intro {
     animation: page-intro-enter 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
