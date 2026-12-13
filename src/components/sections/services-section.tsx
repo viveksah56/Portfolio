@@ -32,23 +32,25 @@ export default function ServicesSection() {
             aria-labelledby="services-heading"
             className="cv-auto py-10 sm:py-14 lg:py-16"
         >
-            <div className="mx-auto w-full max-w-6xl px-5 sm:px-8">
-                <ScrollReveal y={12} duration={0.42}>
-                    <h2 id="services-heading" className="type-headline border-b border-border pb-6 text-foreground">
+            <div className="mx-auto grid w-full max-w-6xl gap-6 px-5 sm:gap-8 sm:px-8 xl:grid-cols-[minmax(0,1fr)_minmax(0,3fr)] xl:grid-rows-[auto_1fr] xl:items-start xl:gap-x-10 xl:gap-y-5">
+                <ScrollReveal className="border-b border-border pb-5 xl:border-b-0 xl:pb-0" y={12} duration={0.4}>
+                    <h2 id="services-heading" className="type-headline text-balance text-foreground">
                         What I Provide
                     </h2>
                 </ScrollReveal>
 
-                <ul className="mt-6 grid gap-4 sm:mt-8 sm:grid-cols-2">
+                <ul role="list" className="grid gap-3 md:grid-cols-2 lg:gap-4 xl:col-start-2 xl:row-span-2 xl:row-start-1">
                     {services.map(({ title, description, icon: Icon }, index) => (
                         <li key={title} className="min-w-0">
-                            <ScrollReveal className="h-full" y={12} duration={0.42} delay={(index % 2) * 65}>
-                                <article className="h-full rounded-2xl border border-border bg-card p-5 sm:p-6">
-                                    <span className="grid size-11 place-items-center rounded-xl border border-brand/25 bg-brand/10 text-brand">
+                            <ScrollReveal className="h-full" y={14} duration={0.42} delay={index * 45}>
+                                <article className="grid h-full grid-cols-[auto_minmax(0,1fr)] content-start items-start gap-3 rounded-2xl border border-border bg-linear-to-br from-brand/5 to-card p-4 transition-colors hover:border-brand/35 motion-reduce:transition-none sm:gap-4 sm:p-5">
+                                    <span className="grid size-10 place-items-center rounded-xl border border-brand/25 bg-brand/10 text-brand sm:size-11">
                                         <Icon className="size-5" aria-hidden="true" />
                                     </span>
-                                    <h3 className="mt-4 text-xl font-semibold tracking-tight">{title}</h3>
-                                    <p className="mt-2 text-base leading-relaxed text-muted-foreground">{description}</p>
+                                    <div className="min-w-0">
+                                        <h3 className="text-balance text-lg font-semibold leading-snug tracking-tight">{title}</h3>
+                                        <p className="mt-2 text-base leading-relaxed text-muted-foreground">{description}</p>
+                                    </div>
                                 </article>
                             </ScrollReveal>
                         </li>
@@ -57,7 +59,7 @@ export default function ServicesSection() {
 
                 <Link
                     href="#contact"
-                    className="mt-4 inline-flex min-h-11 items-center gap-2 rounded-sm text-sm font-semibold text-foreground transition-colors hover:text-brand focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
+                    className="inline-flex min-h-11 w-fit items-center gap-2 rounded-full border border-border bg-card px-4 text-sm font-semibold text-foreground transition-colors hover:border-brand/40 hover:text-brand focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring motion-reduce:transition-none xl:col-start-1 xl:row-start-2"
                 >
                     Discuss your project
                     <ArrowRight className="size-4" aria-hidden="true" />
