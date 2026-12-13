@@ -1,20 +1,50 @@
 .word {
+    position: relative;
     display: inline-block;
-    white-space: nowrap;
+    max-inline-size: 100%;
+    overflow-wrap: anywhere;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-    :global(html[data-splash='seen']) .character {
-        animation: appear 16ms linear var(--character-delay) both;
+@media screen and (prefers-reduced-motion: no-preference) {
+    :global(html[data-splash='seen']) [data-typewriter='idle'] .word {
+        clip-path: inset(-0.4em 100% -0.4em 0);
+    }
+
+    :global(html[data-splash='seen']) [data-typewriter='playing'] .word {
+        animation: type-word var(--word-duration) linear var(--word-delay) both;
+    }
+
+    :global(html[data-splash='seen']) [data-typewriter='playing'] .word::after {
+        position: absolute;
+        inset-block: 0.12em;
+        width: 2px;
+        translate: -100% 0;
+        background: currentColor;
+        opacity: 0;
+        pointer-events: none;
+        content: '';
+        animation: type-caret var(--word-duration) linear var(--word-delay);
     }
 }
 
-@keyframes appear {
+@keyframes type-word {
     from {
-        opacity: 0;
+        clip-path: inset(-0.4em 100% -0.4em 0);
     }
 
     to {
+        clip-path: inset(-0.4em -0.1em -0.4em -0.1em);
+    }
+}
+
+@keyframes type-caret {
+    from {
+        left: 0;
+        opacity: 1;
+    }
+
+    to {
+        left: 100%;
         opacity: 1;
     }
 }

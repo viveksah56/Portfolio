@@ -1,3 +1,4 @@
+import { TypewriterEffect } from '@/components/ui/typewriter-effect';
 import EducationGrid from '@/components/experience/education-grid';
 import ExperienceCard from '@/components/experience/experience-card';
 import ExperienceProjectGrid from '@/components/projects/experience-project-grid';
@@ -19,14 +20,14 @@ export default function ExperienceSection() {
             <div className="mx-auto w-full max-w-400 px-5 sm:px-8 lg:px-[6%]">
                 <ScrollReveal y={16} duration={0.7}>
                     <p className="type-caption flex items-center gap-4 font-semibold uppercase tracking-[0.2em] text-muted-foreground sm:text-sm">
-                        <span className="text-brand">{section}</span>
+                        <TypewriterEffect className="text-brand" text={section} />
                         <span>{title}</span>
                     </p>
                 </ScrollReveal>
 
                 <div className="mt-8 grid gap-6 sm:mt-12 lg:mt-14 lg:grid-cols-12 lg:gap-x-12">
                     <ScrollReveal className="lg:col-span-4" y={20} delay={80}>
-                        <p className={groupHeadingClass}>{subtitle}</p>
+                        <p className={groupHeadingClass}><TypewriterEffect text={subtitle} /></p>
                     </ScrollReveal>
 
                     <ScrollReveal className="lg:col-span-8" y={40} delay={160} duration={0.9}>
@@ -54,7 +55,7 @@ export default function ExperienceSection() {
 
                 <div className="mt-16 sm:mt-24">
                     <ScrollReveal y={0} duration={0.42}>
-                        <h3 id="experience-projects-heading" className={groupHeadingClass}>Selected projects</h3>
+                        <h3 id="experience-projects-heading" className={groupHeadingClass}><TypewriterEffect text="Selected projects" /></h3>
                     </ScrollReveal>
 
                     <ExperienceProjectGrid projects={selectedExperienceProjects} />
@@ -62,7 +63,7 @@ export default function ExperienceSection() {
 
                 <div className="mt-16 sm:mt-24">
                     <ScrollReveal y={16} duration={0.7}>
-                        <h3 className={groupHeadingClass}>Education &amp; certifications</h3>
+                        <h3 className={groupHeadingClass}><TypewriterEffect text="Education & certifications" /></h3>
                     </ScrollReveal>
 
                     <ScrollReveal className="mt-8 sm:mt-10" y={28} delay={80}>

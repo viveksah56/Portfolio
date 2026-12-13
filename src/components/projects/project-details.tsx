@@ -1,3 +1,4 @@
+import { TypewriterEffect } from '@/components/ui/typewriter-effect';
 import Link from 'next/link';
 import { ArrowRight, ArrowUpRight, Briefcase, Layers, Sparkles } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
@@ -17,7 +18,7 @@ export default function ProjectDetails({ project, className }: ProjectDetailsPro
         <div className={cn('flex min-w-0 flex-col justify-center', className)}>
             <div className="inline-flex w-fit items-center gap-2 rounded-full border border-brand/25 bg-brand/10 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.16em] text-brand">
                 <span aria-hidden="true" className="size-1.5 rounded-full bg-brand" />
-                {project.name}
+                <TypewriterEffect text={project.name} />
             </div>
 
             <h3 className="mt-4 text-balance text-2xl font-semibold leading-[1.12] tracking-[-0.03em] text-foreground sm:text-3xl lg:text-[2.25rem]">

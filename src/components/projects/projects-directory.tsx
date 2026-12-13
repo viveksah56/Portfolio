@@ -1,5 +1,6 @@
 'use client';
 
+import { TypewriterEffect } from '@/components/ui/typewriter-effect';
 import Link from 'next/link';
 import { useMemo, useState, useSyncExternalStore } from 'react';
 import { ArrowRight, ArrowUpRight } from 'lucide-react';
@@ -113,7 +114,7 @@ export default function ProjectsDirectory({ projects }: ProjectsDirectoryProps) 
                                 </Link>
                             </h2>
 
-                            <p className="mt-1.5 text-sm font-medium text-brand">{project.role}</p>
+                            <p className="mt-1.5 text-sm font-medium text-brand"><TypewriterEffect text={project.role} /></p>
 
                             <p className="mt-3 line-clamp-3 text-sm leading-relaxed text-muted-foreground">
                                 {project.description}

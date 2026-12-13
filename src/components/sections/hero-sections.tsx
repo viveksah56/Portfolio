@@ -17,8 +17,8 @@ function parseStat(raw: string): { value: number; suffix: string } {
     return { value: Number(match[1]), suffix: match[2] ?? '' };
 }
 
-function Key({ children }: { children: ReactNode }) {
-    return <span className="text-brand">{children}</span>;
+function Key({ children }: { children: string }) {
+    return <TypewriterEffect className="text-brand" text={children} />;
 }
 
 function Str({ children }: { children: ReactNode }) {
@@ -105,7 +105,7 @@ function DeveloperCard() {
                         <span className="block pl-5">
                             <Key>available</Key>
                             <Dim>{': '}</Dim>
-                            <span className="text-brand">true</span>
+                            <TypewriterEffect className="text-brand" text="true" />
                             <Dim>,</Dim>
                         </span>
                         <span className="block">
@@ -139,7 +139,7 @@ export default function HeroSections() {
                                 <span className="absolute inline-flex size-full animate-ping rounded-full bg-brand opacity-60 motion-reduce:animate-none" />
                                 <span className="relative inline-flex size-2 rounded-full bg-brand" />
                             </span>
-                            Open to full-time Full Stack roles
+                            <TypewriterEffect text="Open to full-time Full Stack roles" />
                         </p>
 
                         <h1 data-hero-enter className="type-display mt-4 text-foreground max-sm:text-[clamp(1.75rem,8vw,2.125rem)] max-sm:[text-wrap:wrap] sm:mt-9">

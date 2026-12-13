@@ -1,3 +1,4 @@
+import { TypewriterEffect } from '@/components/ui/typewriter-effect';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ArrowLeft } from 'lucide-react';
@@ -15,7 +16,7 @@ export default function NotFound() {
             id="main"
             className="mx-auto flex min-h-svh w-full max-w-3xl flex-col items-start justify-center px-5 py-20 sm:px-8"
         >
-            <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-brand sm:text-xs">404</p>
+            <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-brand sm:text-xs"><TypewriterEffect text="404" /></p>
             <h1 className="mt-4 text-balance text-[clamp(2.5rem,9vw,5.5rem)] font-bold leading-[1.04] tracking-[-0.05em] text-foreground">
                 This page doesn’t exist.
             </h1>

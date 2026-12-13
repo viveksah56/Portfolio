@@ -1,3 +1,4 @@
+import { TypewriterEffect } from '@/components/ui/typewriter-effect';
 import Link from 'next/link';
 import { ArrowUpRight } from 'lucide-react';
 import * as motion from 'motion/react-client';
@@ -26,7 +27,7 @@ export default function ProjectsSection() {
             <div className="mx-auto w-full max-w-400 px-5 sm:px-8 lg:px-[6%]">
                 <ScrollReveal y={16} duration={0.7}>
                     <p className="type-caption flex items-center gap-4 font-semibold uppercase tracking-[0.2em] text-muted-foreground sm:text-sm">
-                        <span className="text-brand">{section}</span>
+                        <TypewriterEffect className="text-brand" text={section} />
                         <span>{title}</span>
                     </p>
                 </ScrollReveal>

@@ -1,3 +1,4 @@
+import { TypewriterEffect } from '@/components/ui/typewriter-effect';
 import { Layers, Server, ShieldCheck, Zap } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
 
@@ -34,7 +35,7 @@ export default function ExperienceCard({ job }: { job: ExperienceItem }) {
                 <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
                     <span className="inline-flex items-center gap-2.5 text-sm font-semibold tracking-[-0.014em] text-brand sm:text-base">
                         <span aria-hidden="true" className="size-2 rounded-full bg-brand ring-4 ring-brand/20" />
-                        {job.company}
+                        <TypewriterEffect text={job.company} />
                     </span>
                     <span aria-hidden="true" className="hidden text-border sm:inline">
                         /

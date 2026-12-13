@@ -1,10 +1,11 @@
+import { TypewriterEffect } from '@/components/ui/typewriter-effect';
 import ScrollReveal from '@/components/animation/scroll-reveal';
 
 const lead = ['Interfaces should feel simple.', 'Systems should stay reliable.', 'I care about both.'];
 
 const paragraphs = [
     'From React and Next.js to Java, Spring Boot, and Node.js, I work across the stack to turn complex requirements into clear, high-performance products.',
-    'With 3 years of professional experience and 13+ production projects, I focus on clean architecture, performance, and experiences that hold up in the real world.',
+    'I focus on clean architecture, performance, and building software that holds up in everyday use.',
 ];
 
 const paragraphClass =
@@ -23,7 +24,7 @@ export default function StorySection() {
             <div className="mx-auto w-full max-w-400 px-5 sm:px-8 lg:px-[6%]">
                 <ScrollReveal y={16} duration={0.7}>
                     <p className="type-caption flex items-center gap-4 font-semibold uppercase tracking-[0.2em] text-muted-foreground sm:text-sm">
-                        <span className="text-brand">01</span>
+                        <TypewriterEffect className="text-brand" text="01" />
                         <span>Point of view</span>
                     </p>
                 </ScrollReveal>
@@ -33,8 +34,8 @@ export default function StorySection() {
                         id="story-heading"
                         className="max-w-[18ch] text-balance text-[clamp(2.5rem,8.5vw,8rem)] font-bold leading-[1.02] tracking-[-0.055em] text-foreground sm:max-w-[20ch]"
                     >
-                        I build where <span className="text-brand">great interfaces</span> meet{' '}
-                        <span className="text-brand">reliable systems.</span>
+                        I build where <TypewriterEffect className="text-brand" text="great interfaces" /> meet{' '}
+                        <TypewriterEffect className="text-brand" text="reliable systems." />
                     </h2>
                 </ScrollReveal>
 

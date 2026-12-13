@@ -1,3 +1,4 @@
+import { TypewriterEffect } from '@/components/ui/typewriter-effect';
 import ContactActions from '@/components/contact/contact-actions';
 import ContactInfoCard from '@/components/contact/contact-info-card';
 import CurrentYear from '@/components/current-year';
@@ -26,7 +27,7 @@ export default function ContactSection() {
                 <div className="mx-auto w-full max-w-400 px-5 sm:px-8 lg:px-[6%]">
                     <ScrollReveal y={16} duration={0.7}>
                         <p className="type-caption flex items-center gap-4 font-semibold uppercase tracking-[0.2em] text-muted-foreground sm:text-sm">
-                            <span className="text-brand">{section}</span>
+                            <TypewriterEffect className="text-brand" text={section} />
                             <span>{title}</span>
                         </p>
                     </ScrollReveal>
@@ -39,7 +40,7 @@ export default function ContactSection() {
                                         <span className="absolute inline-flex size-full animate-ping rounded-full bg-brand opacity-60 motion-reduce:animate-none" />
                                         <span className="relative inline-flex size-2 rounded-full bg-brand" />
                                     </span>
-                                    Open to full-time Full Stack Developer roles
+                                    <TypewriterEffect text="Open to full-time Full Stack Developer roles" />
                                 </p>
                             </ScrollReveal>
 
@@ -53,7 +54,7 @@ export default function ContactSection() {
                                             key={line}
                                             className={cn('block', index === headline.length - 1 && 'text-brand')}
                                         >
-                                            {line}
+                                            {index === headline.length - 1 ? <TypewriterEffect text={line} /> : line}
                                         </span>
                                     ))}
                                 </h2>

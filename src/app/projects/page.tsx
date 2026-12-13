@@ -1,3 +1,4 @@
+import { TypewriterEffect } from '@/components/ui/typewriter-effect';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ArrowLeft } from 'lucide-react';
@@ -94,14 +95,14 @@ export default function ProjectsPage() {
 
                     <header className="page-intro">
                         <p className="type-caption flex items-center gap-4 font-semibold uppercase tracking-[0.2em] text-muted-foreground sm:text-sm">
-                            <span className="text-brand">Directory</span>
+                            <TypewriterEffect className="text-brand" text="Directory" />
                             <span>
                                 <CountUp value={caseStudies.length} duration={0.8} /> Case Studies
                             </span>
                         </p>
 
                         <h1 className="type-display mt-4 max-w-[18ch] text-foreground">
-                            Projects &amp; <span className="text-brand">Case Studies</span>
+                            Projects &amp; <TypewriterEffect className="text-brand" text="Case Studies" />
                         </h1>
 
                         <p className="type-subhead mt-4 max-w-[54ch] text-muted-foreground max-sm:text-base max-sm:leading-relaxed sm:mt-5">
